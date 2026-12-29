@@ -112,8 +112,8 @@
 
   // ---------- Item classification ----------
   // items: [{name, cost, demand: [numbers or null], stock}]. Missing months are left out, never read as zero.
-  function classify(items, { a = 80, b = 95, x = .25, y = .5, minMonths = 6 } = {}) {
-    const rows = items.map(i => { const seen = i.demand.filter(v => v !== null), n = seen.length, m = n ? mean(seen) : null, zeros = seen.filter(v => v === 0).length; return { ...i, months: n, missing: i.demand.length - n, zeros, mean: m, yearly: m === null ? null : m * 12, value: m === null || i.cost === null ? null : m * 12 * i.cost, cv: m > 0 && n >= 2 ? sd(seen) / m : null }; });
+  function classify(items, { a = 80, b = 95, x = .25, y = .5, minMonths = 6, fast = 75 } = {}) {
+    const rows = items.map(i => { const seen = i.demand.filter(v => v !== null), n = seen.length, m = n ? mean(seen) : null, zeros = seen.filter(v => v === 0).length; return { ...i, months: n, missing: i.demand.length - n, zeros, mean: m, yearly: m === null ? null : m * 12, fsn: !n ? null : zeros === n ? 'N' : (n - zeros) / n * 100 >= fast - 1e-9 ? 'F' : 'S', value: m === null || i.cost === null ? null : m * 12 * i.cost, cv: m > 0 && n >= 2 ? sd(seen) / m : null }; });
     const known = rows.filter(r => r.value !== null).sort((p, q) => q.value - p.value), total = sum(known.map(r => r.value)); let run = 0;
     for (const r of known) { r.share = total ? r.value / total * 100 : 0; r.abc = !r.value ? 'C' : run < a - 1e-9 ? 'A' : run < b - 1e-9 ? 'B' : 'C'; run += r.share; r.cum = run; r.xyz = r.mean === 0 ? 'none' : r.months < minMonths ? 'few' : r.zeros / r.months > .25 ? 'Z' : r.cv <= x ? 'X' : r.cv <= y ? 'Y' : 'Z'; }
     return { rows: known, unknown: rows.filter(r => r.value === null), total };
