@@ -20,7 +20,9 @@ Do not edit the `.html` files in the main folder: the build script overwrites th
 ## Folders
 - `_build/`: page content, layout and build script (not published by GitHub Pages)
 - `js/calc.js`: general formulas, with no page code; `js/supply.js`: inventory and supply chain models. `tests/` checks both
-- `js/flagship.js`: the main inventory model; `js/decision-tools.js`: supply chain tools
+- `js/plan.js`: multi-warehouse plan, supplier records, dead stock, safety stock investment and purchase plan
+- `js/network-ui.js`: the multi-warehouse simulator; `js/plan-tools.js`: its related tools
+- `js/flagship.js`: the reorder policy optimizer; `js/decision-tools.js`: supply chain tools
 - `js/xlsx.js`: reads Excel files in the browser; `js/math.js`: draws equations
 - `vendor/katex/`: KaTeX 0.19.4 for equations, with its license
 - `_build/cases.js`: recalculates the figures in the case studies (`node _build/cases.js`)

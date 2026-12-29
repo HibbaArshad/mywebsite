@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier reliability analyzer | Hibba Arshad</title>
+<meta name="description" content="Supplier reliability analyzer: on-time delivery, lead-time variation, quantity delivered and the safety stock each supplier needs.">
+<meta name="theme-color" content="#101b2b">
+<link rel="canonical" href="https://hibbaarshad.github.io/mywebsite/tool-supplier-reliability.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Supplier reliability analyzer | Hibba Arshad">
+<meta property="og:description" content="Supplier reliability analyzer: on-time delivery, lead-time variation, quantity delivered and the safety stock each supplier needs.">
+<meta property="og:url" content="https://hibbaarshad.github.io/mywebsite/tool-supplier-reliability.html">
+<meta property="og:image" content="https://hibbaarshad.github.io/mywebsite/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Hibba Arshad<small>Business analytics and applied mathematics</small></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <details><summary>Solutions</summary><div class="menu"><a href="solutions.html">All solutions</a><a href="solution-business-analytics.html">Business Analytics &amp; Intelligence</a><a href="solution-supply-chain.html">Supply Chain &amp; Inventory Optimization</a><a href="solution-forecasting.html">Forecasting &amp; Predictive Analytics</a><a href="solution-optimization.html">Mathematical Modelling &amp; Optimization</a><a href="solution-commercial.html">Commercial &amp; Strategic Analytics</a><a href="solution-ai.html">AI &amp; Process Automation</a></div></details>
+    <details class="here"><summary>Interactive Lab</summary><div class="menu"><a href="lab.html" aria-current="page">All tools</a><a href="lab.html#calculators">Business calculators</a><a href="lab.html#inventory">Inventory and supply chain</a><a href="lab.html#forecasting">Forecasting studio</a><a href="lab.html#data">Data analytics studio</a><a href="lab.html#optimization">Optimization and simulation</a><a href="lab.html#ai">AI and machine learning</a></div></details>
+    <a href="projects.html">Projects</a>
+    <details><summary>Learn</summary><div class="menu"><a href="mathematics.html">Mathematics behind decisions</a><a href="learn.html">Learning studio</a><a href="insights.html">Articles</a></div></details>
+    <details><summary>About</summary><div class="menu right"><a href="about.html">Background and skills</a><a href="research.html">Academic research</a><a href="publications.html">Publications</a><a href="about.html#cv">CV</a></div></details>
+    <a class="cta" href="contact.html">Contact</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="dark head"><div class="wrap"><p class="crumb"><a href="lab.html">All tools</a></p><h1>Which supplier keeps its promises?</h1><p class="lead">Paste your order history. See who delivers on time and in full, how much lead times vary, and what that costs you in safety stock.</p><p style="margin-top:18px"><span class="status">Educational tool</span></p><p class="small" style="color:#cdd5d9;margin-top:8px">Formulas pass automated tests. Not validated on real company data.</p></div></section>
+<section class="band" id="tool-reliability"><div class="wrap"><h2 class="hide">Try it</h2><p id="error" class="note-err" role="alert" hidden></p><div class="calc"><form><label for="data">Orders with a heading row</label><textarea id="data" class="tall" spellcheck="false">Supplier, Ordered, Promised, Received, Quantity, Received quantity
+Northwind, 2026-01-09, 2026-01-17, 2026-01-22, 150, 150
+Northwind, 2026-01-31, 2026-02-08, 2026-02-03, 100, 100
+Northwind, 2026-02-21, 2026-03-01, 2026-02-25, 100, 90
+Northwind, 2026-03-11, 2026-03-19, 2026-03-20, 100, 100
+Northwind, 2026-04-05, 2026-04-13, 2026-04-10, 150, 150
+Northwind, 2026-04-26, 2026-05-04, 2026-05-01, 200, 200
+Northwind, 2026-05-13, 2026-05-21, 2026-05-17, 100, 80
+Northwind, 2026-06-03, 2026-06-11, 2026-06-07, 200, 180
+Northwind, 2026-06-25, 2026-07-03, 2026-06-27, 200, 200
+Northwind, 2026-07-16, 2026-07-24, 2026-07-27, 150, 120
+Northwind, 2026-08-07, 2026-08-15, 2026-08-13, 200, 200
+Northwind, 2026-08-25, 2026-09-02, 2026-08-30, 200, 200
+Northwind, 2026-09-16, 2026-09-24, 2026-09-23, 200, 200
+Northwind, 2026-10-09, 2026-10-17, 2026-10-17, 100, 100
+Blue Harbor, 2026-01-09, 2026-01-29, 2026-01-29, 200, 160
+Blue Harbor, 2026-01-27, 2026-02-16, 2026-02-15, 150, 150
+Blue Harbor, 2026-02-22, 2026-03-14, 2026-03-13, 200, 200
+Blue Harbor, 2026-03-15, 2026-04-04, 2026-04-04, 150, 150
+Blue Harbor, 2026-04-02, 2026-04-22, 2026-04-20, 100, 100
+Blue Harbor, 2026-04-26, 2026-05-16, 2026-05-18, 100, 90
+Blue Harbor, 2026-05-15, 2026-06-04, 2026-06-04, 150, 150
+Blue Harbor, 2026-06-07, 2026-06-27, 2026-06-28, 100, 100
+Blue Harbor, 2026-06-26, 2026-07-16, 2026-07-16, 100, 90
+Blue Harbor, 2026-07-14, 2026-08-03, 2026-08-03, 100, 100
+Blue Harbor, 2026-08-08, 2026-08-28, 2026-08-27, 100, 100
+Blue Harbor, 2026-08-27, 2026-09-16, 2026-09-15, 100, 100
+Blue Harbor, 2026-09-17, 2026-10-07, 2026-10-07, 100, 100
+Cedar and Co, 2026-01-10, 2026-01-20, 2026-01-19, 200, 180
+Cedar and Co, 2026-01-29, 2026-02-08, 2026-02-08, 200, 200
+Cedar and Co, 2026-02-21, 2026-03-03, 2026-03-03, 100, 100
+Cedar and Co, 2026-03-11, 2026-03-21, 2026-03-21, 100, 100
+Cedar and Co, 2026-04-01, 2026-04-11, 2026-04-11, 200, 160
+Cedar and Co, 2026-04-26, 2026-05-06, 2026-05-11, 200, 160
+Cedar and Co, 2026-05-12, 2026-05-22, 2026-05-22, 100, 90
+Cedar and Co, 2026-06-03, 2026-06-13, 2026-06-14, 150, 150
+Cedar and Co, 2026-06-27, 2026-07-07, 2026-07-06, 150, 120
+Cedar and Co, 2026-07-19, 2026-07-29, 2026-07-31, 150, 150
+Cedar and Co, 2026-08-08, 2026-08-18, 2026-08-19, 200, 160
+Cedar and Co, 2026-08-26, 2026-09-05, 2026-09-06, 150, 150
+Cedar and Co, 2026-12-10, 2026-12-20, , 150, </textarea><span class="hint">Dates as YYYY-MM-DD. Leave the received date empty for open orders. All suppliers are invented.</span><div class="fields" style="margin-top:18px"><div><label for="demand">Daily demand for one item</label><input id="demand" type="number" min="0" step="any" inputmode="decimal" value="40"><span class="hint">units</span></div><div><label for="demandSd">Demand variation</label><input id="demandSd" type="number" min="0" step="any" inputmode="decimal" value="12"><span class="hint">standard deviation</span></div><div><label for="service">Target cycle service level</label><input id="service" type="number" min="0" step="any" inputmode="decimal" value="95"><span class="hint">%</span></div></div><div class="btns"><label class="file">Open CSV or Excel<input id="upload" type="file" accept=".csv,.txt,text/csv"></label><button class="btn line" id="reset" type="button">Reset to the sample</button></div><p class="small" style="margin-top:16px">The starting numbers are made up. What you type stays in your browser.</p></form><div><p class="verdict" id="verdict" aria-live="polite"></p><p id="say"></p><h3>On time and in full</h3><div class="bars" id="bars"></div><h3 style="margin-top:30px">Every delivery</h3><svg class="plot" id="chart" style="height:320px" role="img" aria-label="Lead time of each delivery by supplier, with the average promised time"></svg><p class="small">Each dot is one delivery. Coral dots took longer than the average promised time, which is the black line.</p></div></div><h2 style="margin-top:56px">Side by side</h2><div class="scroll" role="group" aria-label="Table" tabindex="0"><table><thead><tr><th>Supplier</th><th class=n>Deliveries</th><th class=n>Average lead time</th><th class=n>Variation</th><th class=n>On time</th><th class=n>Likely range</th><th class=n>Days late, when late</th><th class=n>Quantity delivered</th><th class=n>On time in full</th><th class=n>Safety stock</th></tr></thead><tbody id="table"></tbody></table></div><div class="btns"><button class="btn line" id="copy" type="button">Copy the table</button><button class="btn line" id="download" type="button">Download CSV</button></div><p id="done" role="status" class="small"></p></div></section>
+<section class="band pale"><div class="wrap"><div class="guide"><div><h2>The formula</h2><div class="tex block">\text{OTIF}=\frac{\text{orders on time and complete}}{\text{all delivered orders}}</div><div class="tex block">SS=z_\alpha\sqrt{\bar L\,\sigma_d^2+\bar d^{\,2}s_L^2}</div><p>The averages and variation of lead time come from your own dates. The likely range is a 95% Wilson interval for the on-time share:</p><div class="tex block">\frac{\hat p+\frac{z^2}{2n}\pm z\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}}{1+\frac{z^2}{n}}</div></div><div><h2>How to read the result</h2><ul><li>On time in full is strict: one missing unit counts against the order.</li><li>A wide range means that you need more deliveries before you judge.</li></ul></div><div><h2>What it assumes</h2><ul><li>Past deliveries are a fair guide to the next ones.</li><li>Orders are independent of each other.</li><li>A lead time counts calendar days from order to receipt.</li></ul></div><div><h2>Where it can mislead you</h2><ul><li>A supplier may be late because you changed the order. Check the reasons.</li><li>Safety stock uses one demand for every supplier, so that the comparison is fair.</li><li>Open orders are counted but not judged.</li></ul></div></div></div></section>
+<section class="band"><div class="wrap"><h2>Try this</h2><ol class="route"><li>Delete the last eight rows of one supplier. How much wider is its range?</li><li>Set the demand variation to 0. How much safety stock is caused by delivery alone?</li></ol></div></section>
+<section class="band pale"><div class="wrap"><h2>Go further</h2><div class="btns"><a class="btn" href="tool-suppliers.html">Add price and quality</a><a class="btn line" href="tool-lead-time.html">Simulate the shortage risk</a><a class="btn line" href="supply-chain-mathematics.html#uncertainty">See the mathematics</a></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Hibba Arshad</strong><p>© <span id="year">2026</span> Hibba Arshad. A personal website, independent of any employer. All sample data is made up.</p></div>
+  <nav aria-label="Profiles"><a href="https://dblp.org/pid/401/7616" target="_blank" rel="noopener noreferrer">DBLP</a><a href="https://github.com/HibbaArshad" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/hibba-arshad2727" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
+</div></footer>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/site.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/supply.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/decision-tools.js"></script>
+<script src="js/plan-tools.js"></script>
+<script src="js/math.js"></script>
+</body>
+</html>

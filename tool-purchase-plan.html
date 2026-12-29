@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchase planning optimizer | Hibba Arshad</title>
+<meta name="description" content="Purchase planning optimizer with minimum orders, pack sizes, priorities and a budget, solved as an integer program.">
+<meta name="theme-color" content="#101b2b">
+<link rel="canonical" href="https://hibbaarshad.github.io/mywebsite/tool-purchase-plan.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Purchase planning optimizer | Hibba Arshad">
+<meta property="og:description" content="Purchase planning optimizer with minimum orders, pack sizes, priorities and a budget, solved as an integer program.">
+<meta property="og:url" content="https://hibbaarshad.github.io/mywebsite/tool-purchase-plan.html">
+<meta property="og:image" content="https://hibbaarshad.github.io/mywebsite/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Hibba Arshad<small>Business analytics and applied mathematics</small></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <details><summary>Solutions</summary><div class="menu"><a href="solutions.html">All solutions</a><a href="solution-business-analytics.html">Business Analytics &amp; Intelligence</a><a href="solution-supply-chain.html">Supply Chain &amp; Inventory Optimization</a><a href="solution-forecasting.html">Forecasting &amp; Predictive Analytics</a><a href="solution-optimization.html">Mathematical Modelling &amp; Optimization</a><a href="solution-commercial.html">Commercial &amp; Strategic Analytics</a><a href="solution-ai.html">AI &amp; Process Automation</a></div></details>
+    <details class="here"><summary>Interactive Lab</summary><div class="menu"><a href="lab.html" aria-current="page">All tools</a><a href="lab.html#calculators">Business calculators</a><a href="lab.html#inventory">Inventory and supply chain</a><a href="lab.html#forecasting">Forecasting studio</a><a href="lab.html#data">Data analytics studio</a><a href="lab.html#optimization">Optimization and simulation</a><a href="lab.html#ai">AI and machine learning</a></div></details>
+    <a href="projects.html">Projects</a>
+    <details><summary>Learn</summary><div class="menu"><a href="mathematics.html">Mathematics behind decisions</a><a href="learn.html">Learning studio</a><a href="insights.html">Articles</a></div></details>
+    <details><summary>About</summary><div class="menu right"><a href="about.html">Background and skills</a><a href="research.html">Academic research</a><a href="publications.html">Publications</a><a href="about.html#cv">CV</a></div></details>
+    <a class="cta" href="contact.html">Contact</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="dark head"><div class="wrap"><p class="crumb"><a href="lab.html">All tools</a></p><h1>What should you order today?</h1><p class="lead">Every item asks for money at once. This works out what each one needs, then chooses the orders that avoid the most shortage cost within your budget.</p><p style="margin-top:18px"><span class="status">Educational tool</span></p><p class="small" style="color:#cdd5d9;margin-top:8px">Formulas pass automated tests. Not validated on real company data.</p></div></section>
+<section class="band" id="tool-purchase"><div class="wrap"><h2 class="hide">Try it</h2><p id="error" class="note-err" role="alert" hidden></p><div class="calc"><form><label for="data">Item, stock, on order, daily demand, variation, lead time, unit cost, shortage cost, minimum order, pack size</label><textarea id="data" class="" spellcheck="false">Item, Stock, On order, Daily demand, Variation, Lead time, Unit cost, Shortage cost, Minimum order, Pack
+Printer paper, 60, 0, 7, 3, 7, 1200, 500, 50, 10
+Desk chair, 6, 0, 1, 0.8, 21, 14500, 6000, 10, 1
+Toner pack, 9, 20, 1, 0.6, 21, 5200, 3000, 10, 5
+Notebook, 20, 0, 3.5, 2, 10, 700, 250, 100, 25
+Headset, 14, 0, 0.4, 0.4, 14, 3800, 1500, 12, 12
+Cable kit, 5, 0, 1.4, 1, 14, 1600, 700, 20, 5
+Safety gloves, 25, 0, 3, 2, 10, 450, 900, 60, 12
+Monitor arm, 80, 0, 0.5, 0.4, 14, 9000, 3000, 5, 1</textarea><span class="hint">Shortage cost is per unit short. On order, minimum and pack may be empty.</span><div class="fields" style="margin-top:18px"><div><label for="budget">Purchase budget</label><input id="budget" type="number" min="0" step="any" inputmode="decimal" value="500000"><span class="hint">empty = no limit</span></div><div><label for="review">Days until the next order</label><input id="review" type="number" min="0" step="any" inputmode="decimal" value="14"><span class="hint"></span></div><div><label for="service">Target cycle service level</label><input id="service" type="number" min="0" step="any" inputmode="decimal" value="95"><span class="hint">%</span></div></div><div class="btns"><label class="file">Open CSV or Excel<input id="upload" type="file" accept=".csv,.txt,text/csv"></label><button class="btn line" id="reset" type="button">Reset to the sample</button></div><p class="small" style="margin-top:16px">The starting numbers are made up. What you type stays in your browser.</p></form><div><p class="verdict" id="verdict" aria-live="polite"></p><p id="say"></p><div class="sums" id="sum"></div><h3>Shortage cost avoided per unit of money</h3><div class="bars" id="bars"></div></div></div><h2 style="margin-top:56px">Orders by urgency</h2><div class="scroll" role="group" aria-label="Table" tabindex="0"><table><thead><tr><th class=n>Priority</th><th>Item</th><th class=n>Position</th><th class=n>Days of cover</th><th class=n>Risk before delivery</th><th class=n>Target</th><th class=n>Full order</th><th class=n>Order now</th><th class=n>Cost</th><th>Advice</th></tr></thead><tbody id="table"></tbody></table></div><div class="btns"><button class="btn line" id="copy" type="button">Copy the table</button><button class="btn line" id="download" type="button">Download CSV</button></div><p id="done" role="status" class="small"></p></div></section>
+<section class="band pale"><div class="wrap"><div class="guide"><div><h2>The formula</h2><div class="tex block">S_i=\bar d_i(L_i+T)+z_\alpha\,\sigma_i\sqrt{L_i+T}</div><p>Position is stock plus orders on the way. An item below its target S gets a full order, raised to the minimum order and rounded up to whole packs. If money is short, the plan solves a yes-or-no problem:</p><div class="tex block">\begin{aligned}\max\;&amp;\sum_i\sum_{k\in\{\text{small, full}\}} v_{ik}\,y_{ik}\\ \text{s.t. }&amp;\sum_{i,k} c_i q_{ik}\,y_{ik}\le B,\quad \sum_k y_{ik}\le 1,\quad y_{ik}\in\{0,1\}\end{aligned}</div><p>v is the expected shortage cost avoided. Branch and bound searches the combinations and skips any branch that can’t beat the best plan so far.</p></div><div><h2>How to read the result</h2><ul><li>Priority is by the risk of running out before a new order arrives.</li><li>“Wait” does not mean “not needed”. It means the money avoids more shortage elsewhere.</li></ul></div><div><h2>What it assumes</h2><ul><li>Demand is independent from day to day and roughly normal.</li><li>Lead time is fixed.</li><li>Each item gets no order, the smallest order or the full order.</li></ul></div><div><h2>Where it can mislead you</h2><ul><li>Shared freight and discounts across items are not included.</li><li>The answer depends on the shortage cost. Check it for your most important items.</li><li>Irregular items need more care than a normal formula gives.</li></ul></div></div></div></section>
+<section class="band"><div class="wrap"><h2>Try this</h2><ol class="route"><li>Halve the budget. Which orders disappear first?</li><li>Set the minimum order of the notebook to 300. Is it still ordered?</li></ol></div></section>
+<section class="band pale"><div class="wrap"><h2>Go further</h2><div class="btns"><a class="btn" href="tool-budget.html">Allocate for margin</a><a class="btn line" href="tool-reorder-policy.html">Optimize one item</a><a class="btn line" href="supply-chain-mathematics.html#mip">See the mathematics</a></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Hibba Arshad</strong><p>© <span id="year">2026</span> Hibba Arshad. A personal website, independent of any employer. All sample data is made up.</p></div>
+  <nav aria-label="Profiles"><a href="https://dblp.org/pid/401/7616" target="_blank" rel="noopener noreferrer">DBLP</a><a href="https://github.com/HibbaArshad" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/hibba-arshad2727" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
+</div></footer>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/site.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/supply.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/decision-tools.js"></script>
+<script src="js/plan-tools.js"></script>
+<script src="js/math.js"></script>
+</body>
+</html>

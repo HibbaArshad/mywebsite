@@ -3,8 +3,8 @@
 ## Works
 | Check | Result |
 |---|---|
-| Calculation tests (`npm test`) | 71 of 71 pass |
-| Pages without script errors or missing files (Chromium) | 67 of 67 |
+| Calculation tests (`npm test`) | 83 of 83 pass |
+| Pages without script errors or missing files (Chromium) | 73 of 73 |
 | Internal links and anchors | No broken links |
 | Layout at 1280, 720 and 360 px | No sideways page scroll |
 | Accessibility scan (axe-core, WCAG A and AA plus best practice, 1280 and 360 px) | No issues found |
@@ -23,6 +23,12 @@ The tests compare results with published or independent values: normal tables, t
 | Random demand and lead time | Mean and variation of the gamma distribution; never negative |
 | TOPSIS, discounts, classification | Hand calculations, including missing and zero demand |
 | Warehouse balancing and budget allocation | Full search of small cases |
+| Multi-warehouse simulator | Every whole-unit plan in 60 random networks with 2 or 3 warehouses; same cost each time |
+| Simulated service in the network | The normal model, with fixed lead times |
+| Dead stock: keep or release | Every possible quantity to keep; step-by-step integration |
+| Safety stock investment | 40,000 random splits of the same budget |
+| Purchase plan | Every combination of orders for 25 random lists |
+| Supplier records | Hand-worked example; published Wilson interval |
 
 ## Known approximations
 - The cost formula assumes normal demand during the lead time and an order exactly at the reorder point. Stock is checked daily in the simulation, so simulated service is somewhat lower (91% against 95% in the base case).

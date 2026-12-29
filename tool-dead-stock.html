@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dead stock analyzer | Hibba Arshad</title>
+<meta name="description" content="Dead stock analyzer: ageing, economic retention quantity, recovery routes, cash recovered and write-off.">
+<meta name="theme-color" content="#101b2b">
+<link rel="canonical" href="https://hibbaarshad.github.io/mywebsite/tool-dead-stock.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dead stock analyzer | Hibba Arshad">
+<meta property="og:description" content="Dead stock analyzer: ageing, economic retention quantity, recovery routes, cash recovered and write-off.">
+<meta property="og:url" content="https://hibbaarshad.github.io/mywebsite/tool-dead-stock.html">
+<meta property="og:image" content="https://hibbaarshad.github.io/mywebsite/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Hibba Arshad<small>Business analytics and applied mathematics</small></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <details><summary>Solutions</summary><div class="menu"><a href="solutions.html">All solutions</a><a href="solution-business-analytics.html">Business Analytics &amp; Intelligence</a><a href="solution-supply-chain.html">Supply Chain &amp; Inventory Optimization</a><a href="solution-forecasting.html">Forecasting &amp; Predictive Analytics</a><a href="solution-optimization.html">Mathematical Modelling &amp; Optimization</a><a href="solution-commercial.html">Commercial &amp; Strategic Analytics</a><a href="solution-ai.html">AI &amp; Process Automation</a></div></details>
+    <details class="here"><summary>Interactive Lab</summary><div class="menu"><a href="lab.html" aria-current="page">All tools</a><a href="lab.html#calculators">Business calculators</a><a href="lab.html#inventory">Inventory and supply chain</a><a href="lab.html#forecasting">Forecasting studio</a><a href="lab.html#data">Data analytics studio</a><a href="lab.html#optimization">Optimization and simulation</a><a href="lab.html#ai">AI and machine learning</a></div></details>
+    <a href="projects.html">Projects</a>
+    <details><summary>Learn</summary><div class="menu"><a href="mathematics.html">Mathematics behind decisions</a><a href="learn.html">Learning studio</a><a href="insights.html">Articles</a></div></details>
+    <details><summary>About</summary><div class="menu right"><a href="about.html">Background and skills</a><a href="research.html">Academic research</a><a href="publications.html">Publications</a><a href="about.html#cv">CV</a></div></details>
+    <a class="cta" href="contact.html">Contact</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="dark head"><div class="wrap"><p class="crumb"><a href="lab.html">All tools</a></p><h1>Keep it, sell it or let it go?</h1><p class="lead">Old stock ties up money and loses value while you wait. For each item, this finds how much is worth keeping and how to recover the rest.</p><p style="margin-top:18px"><span class="status">Educational tool</span></p><p class="small" style="color:#cdd5d9;margin-top:8px">Formulas pass automated tests. Not validated on real company data.</p></div></section>
+<section class="band" id="tool-dead"><div class="wrap"><h2 class="hide">Try it</h2><p id="error" class="note-err" role="alert" hidden></p><div class="calc"><form><label for="data">Item, stock, unit cost, yearly use, age in days, days since last sale</label><textarea id="data" class="" spellcheck="false">Item, Stock, Unit cost, Yearly use, Age, Days since last sale
+Office chair, 140, 14500, 30, 420, 25
+Wall planner, 300, 900, 0, 760, 512
+Toner pack, 60, 5200, 240, 60, 4
+Cable kit, 420, 1600, 48, 510, 70
+Projector lamp, 35, 22000, 1, 900, 410
+Desk lamp, 90, 3800, 70, 120, 12
+Fax cartridge, 80, 2700, 0, 1300, 890
+Headset, 160, 3800, 40, 150, 30</textarea><span class="hint">Leave age or last sale empty if unknown.</span><div class="fields" style="margin-top:18px"><div><label for="capital">Cost of capital</label><input id="capital" type="number" min="0" step="any" inputmode="decimal" value="14"><span class="hint">% a year</span></div><div><label for="hold">Storage and insurance</label><input id="hold" type="number" min="0" step="any" inputmode="decimal" value="8"><span class="hint">% of cost a year</span></div><div><label for="risk">Chance of becoming obsolete</label><input id="risk" type="number" min="0" step="any" inputmode="decimal" value="12"><span class="hint">% a year</span></div><div><label for="dead">Call it dead after</label><input id="dead" type="number" min="0" step="any" inputmode="decimal" value="365"><span class="hint">days without a sale</span></div><div><label for="back">Supplier takes it back at</label><input id="back" type="number" min="0" step="any" inputmode="decimal" value="80"><span class="hint">% of cost</span></div><div><label for="backDays">if it is not older than</label><input id="backDays" type="number" min="0" step="any" inputmode="decimal" value="180"><span class="hint">days</span></div><div><label for="sale">Discount sale recovers</label><input id="sale" type="number" min="0" step="any" inputmode="decimal" value="55"><span class="hint">% of cost</span></div><div><label for="saleDays">if it sold in the last</label><input id="saleDays" type="number" min="0" step="any" inputmode="decimal" value="180"><span class="hint">days</span></div><div><label for="scrap">Clearance or scrap</label><input id="scrap" type="number" min="0" step="any" inputmode="decimal" value="15"><span class="hint">% of cost</span></div></div><div class="btns"><label class="file">Open CSV or Excel<input id="upload" type="file" accept=".csv,.txt,text/csv"></label><button class="btn line" id="reset" type="button">Reset to the sample</button></div><p class="small" style="margin-top:16px">The starting numbers are made up. What you type stays in your browser.</p></form><div><p class="verdict" id="verdict" aria-live="polite"></p><p id="say"></p><div class="sums" id="sum"></div><h3>Cash to recover</h3><div class="bars" id="bars"></div><h3 style="margin-top:30px">Stock value by age</h3><div class="bars" id="ages"></div></div></div><h2 style="margin-top:56px">Item by item</h2><div class="scroll" role="group" aria-label="Table" tabindex="0"><table><thead><tr><th>Item</th><th class=n>Value</th><th class=n>Years of stock</th><th class=n>Worth keeping, years</th><th class=n>Keep</th><th class=n>Release</th><th>Best route</th><th class=n>Cash</th></tr></thead><tbody id="table"></tbody></table></div><div class="btns"><button class="btn line" id="copy" type="button">Copy the table</button><button class="btn line" id="download" type="button">Download CSV</button></div><p id="done" role="status" class="small"></p></div></section>
+<section class="band pale"><div class="wrap"><div class="guide"><div><h2>The formula</h2><p>A unit you will use after t years is worth its cost then, reduced for capital and the risk of becoming obsolete, minus the storage paid until then. Keep it only while that is more than what you can recover today:</p><div class="tex block">e^{-\rho t}-\frac h\rho\left(1-e^{-\rho t}\right)\ge s</div><div class="tex block">t^*=\frac1\rho\,\ln\frac{1+h/\rho}{s+h/\rho}</div><p>ρ is the cost of capital plus the obsolescence risk, h the storage rate and s the share of cost recovered now. Keep up to yearly use × t*. The route is the one with the highest value that the item qualifies for.</p></div><div><h2>How to read the result</h2><ul><li>An item with no use is always released. Check first if it is a critical spare part.</li><li>A write-off is an accounting loss on money already spent. It does not make holding cheaper.</li></ul></div><div><h2>What it assumes</h2><ul><li>Use continues at last year’s rate.</li><li>You could buy the item again later at the same price.</li><li>The recovery value applies to every unit you release.</li></ul></div><div><h2>Where it can mislead you</h2><ul><li>Selling a lot at once can lower the price you get.</li><li>Tax and accounting rules differ. Ask your finance team before a write-off.</li><li>Emergency parts need a different rule, because one unit can prevent a very expensive stop.</li></ul></div></div></div></section>
+<section class="band"><div class="wrap"><h2>Try this</h2><ol class="route"><li>Raise the clearance value from 15% to 40%. Which items change?</li><li>Set all three yearly rates to 0. Is any stock still released?</li></ol></div></section>
+<section class="band pale"><div class="wrap"><h2>Go further</h2><div class="btns"><a class="btn" href="tool-stock-health.html">Check the whole inventory</a><a class="btn line" href="tool-working-capital.html">See the effect on cash</a><a class="btn line" href="tool-slow-movers.html">Forecast slow items</a></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Hibba Arshad</strong><p>© <span id="year">2026</span> Hibba Arshad. A personal website, independent of any employer. All sample data is made up.</p></div>
+  <nav aria-label="Profiles"><a href="https://dblp.org/pid/401/7616" target="_blank" rel="noopener noreferrer">DBLP</a><a href="https://github.com/HibbaArshad" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/hibba-arshad2727" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
+</div></footer>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/site.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/supply.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/decision-tools.js"></script>
+<script src="js/plan-tools.js"></script>
+<script src="js/math.js"></script>
+</body>
+</html>
