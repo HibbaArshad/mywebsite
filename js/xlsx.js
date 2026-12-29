@@ -1,0 +1,15 @@
+// Reads the first sheet of an Excel .xlsx file in the browser, with no library and no upload. Returns rows of text.
+(function (root) {
+  'use strict';
+  async function inflate(bytes) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); }
+  async function readXlsx(buffer) {
+    const b = new Uint8Array(buffer), v = new DataView(buffer), files = {}; let e = b.length - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('This is not a valid .xlsx file.');
+    let p = v.getUint32(e + 16, true); for (let i = v.getUint16(e + 10, true); i > 0; i--) { const how = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), full = v.getUint32(p + 24, true), n = v.getUint16(p + 28, true), at = v.getUint32(p + 42, true); files[new TextDecoder().decode(b.subarray(p + 46, p + 46 + n))] = { how, size, full, at }; p += 46 + n + v.getUint16(p + 30, true) + v.getUint16(p + 32, true); }
+    const text = async name => { const f = files[name]; if (!f) return ''; if (f.full > 3e7) throw new Error('This workbook is too large.'); const s = f.at + 30 + v.getUint16(f.at + 26, true) + v.getUint16(f.at + 28, true), d = b.subarray(s, s + f.size); return new TextDecoder().decode(f.how ? await inflate(d) : d); };
+    const plain = s => s.replace(/<rPh[\s\S]*?<\/rPh>/g, '').match(/<t[^>]*>[\s\S]*?<\/t>/g)?.map(t => t.replace(/<[^>]+>/g, '')).join('').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, c) => String.fromCodePoint(+c)).replace(/&amp;/g, '&') ?? '';
+    const shared = ((await text('xl/sharedStrings.xml')).match(/<si>[\s\S]*?<\/si>/g) || []).map(plain), id = ((await text('xl/workbook.xml')).match(/<sheet [^>]*r:id="([^"]+)"/) || [])[1], link = (await text('xl/_rels/workbook.xml.rels')).match(/<Relationship [^>]*>/g)?.find(r => r.includes(`Id="${id}"`))?.match(/Target="([^"]+)"/)?.[1], sheet = link ? (link.startsWith('/') ? link.slice(1) : 'xl/' + link) : 'xl/worksheets/sheet1.xml', xml = await text(sheet), rows = [];
+    for (const m of xml.matchAll(/<row[^>]*?(?:\/>|>([\s\S]*?)<\/row>)/g)) { const row = []; for (const c of (m[1] || '').matchAll(/<c ([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) { const ref = (c[1].match(/r="([A-Z]+)/) || [])[1], col = ref ? [...ref].reduce((a, x) => a * 26 + x.charCodeAt(0) - 64, 0) - 1 : row.length, t = (c[1].match(/t="(\w+)"/) || [])[1], val = ((c[2] || '').match(/<v>([\s\S]*?)<\/v>/) || [])[1] ?? ''; row[col] = t === 's' ? shared[+val] ?? '' : t === 'inlineStr' ? plain(c[2] || '') : t === 'str' ? plain(`<t>${val}</t>`) : t === 'e' ? '' : val; } rows.push(Array.from(row, x => x ?? '')); }
+    const w = Math.max(0, ...rows.map(r => r.length)); return rows.filter(r => r.some(x => x !== '')).map(r => [...r, ...Array(w - r.length).fill('')]);
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = readXlsx; else root.readXlsx = readXlsx;
+})(typeof window !== 'undefined' ? window : globalThis);

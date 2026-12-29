@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding your place in a network | Hibba Arshad</title>
+<meta name="description" content="How distances to a few landmarks can identify every point.">
+<meta name="theme-color" content="#101b2b">
+<link rel="canonical" href="https://hibbaarshad.github.io/mywebsite/insight-resolving-sets.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Finding your place in a network | Hibba Arshad">
+<meta property="og:description" content="How distances to a few landmarks can identify every point.">
+<meta property="og:url" content="https://hibbaarshad.github.io/mywebsite/insight-resolving-sets.html">
+<meta property="og:image" content="https://hibbaarshad.github.io/mywebsite/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Finding your place in a network", "description": "How distances to a few landmarks can identify every point.", "author": {"@type": "Person", "name": "Hibba Arshad"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Hibba Arshad<small>Business analytics and applied mathematics</small></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <details><summary>Solutions</summary><div class="menu"><a href="solutions.html">All solutions</a><a href="solution-business-analytics.html">Business Analytics &amp; Intelligence</a><a href="solution-supply-chain.html">Supply Chain &amp; Inventory Optimization</a><a href="solution-forecasting.html">Forecasting &amp; Predictive Analytics</a><a href="solution-optimization.html">Mathematical Modelling &amp; Optimization</a><a href="solution-commercial.html">Commercial &amp; Strategic Analytics</a><a href="solution-ai.html">AI &amp; Process Automation</a></div></details>
+    <details><summary>Interactive Lab</summary><div class="menu"><a href="lab.html">All tools</a><a href="lab.html#calculators">Business calculators</a><a href="lab.html#inventory">Inventory and supply chain</a><a href="lab.html#forecasting">Forecasting studio</a><a href="lab.html#data">Data analytics studio</a><a href="lab.html#optimization">Optimization and simulation</a><a href="lab.html#ai">AI and machine learning</a></div></details>
+    <a href="projects.html">Projects</a>
+    <details><summary>Learn</summary><div class="menu"><a href="mathematics.html">Mathematics behind decisions</a><a href="learn.html">Learning studio</a><a href="insights.html">Articles</a></div></details>
+    <details class="here"><summary>About</summary><div class="menu right"><a href="about.html">Background and skills</a><a href="research.html" aria-current="page">Academic research</a><a href="publications.html">Publications</a><a href="about.html#cv">CV</a></div></details>
+    <a class="cta" href="contact.html">Contact</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="dark head"><div class="wrap"><p class="crumb"><a href="research.html">Research</a></p><h1>Finding your place in a network</h1><p class="lead">How distances to a few landmarks can identify every point.</p></div></section>
+<section class="band"><div class="wrap"><article class="article"><p>Imagine you are lost in a city, but you know exactly how far you are from two towers. If no other place has the same pair of distances, you know where you are. Graph theory calls those towers a resolving set.</p>
+<h2>Distance as an address</h2><p>In a network, the distance between two points is the smallest number of links between them. Choose some landmarks and write down each point’s distance to all of them. That list is the point’s code.</p><p>If every code is different, the landmarks resolve the network. The size of the smallest set that works is called the metric dimension.</p>
+<h2>A path and a cycle</h2><ul><li>On a <b>path</b>, one landmark at the end is enough, because every point is a different distance away.</li><li>On a <b>cycle</b>, one landmark is never enough. Its two neighbours are both at distance 1, so they look the same. Two well-chosen landmarks solve the problem.</li></ul>
+<h2>What happens when codes repeat</h2><p>Points with the same code form a group that the landmarks cannot separate. In granular computing, such a group is a granule: a set of objects that look the same with the information available.</p>
+<div class="key"><p>This is the link that interests me. A smallest resolving set in a network plays a role like a reduct in a data table. Both are the least information that still tells everything apart.</p></div>
+<p style="margin-top:1em">My paper on <a href="https://doi.org/10.1016/j.asoc.2026.115965" target="_blank" rel="noopener noreferrer">metric-based granular computing in networks</a> explores this connection.</p><div class="btns"><a class="btn" href="visual-lab.html#resolving">Try it on a network</a><a class="btn line" href="research.html">Back to research</a></div></article></div></section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Hibba Arshad</strong><p>© <span id="year">2026</span> Hibba Arshad. A personal website, independent of any employer. All sample data is made up.</p></div>
+  <nav aria-label="Profiles"><a href="https://dblp.org/pid/401/7616" target="_blank" rel="noopener noreferrer">DBLP</a><a href="https://github.com/HibbaArshad" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/hibba-arshad2727" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
+</div></footer>
+<script src="js/site.js"></script>
+</body>
+</html>

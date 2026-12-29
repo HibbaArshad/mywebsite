@@ -1,0 +1,36 @@
+<!-- {"title": "Data explorer | Hibba Arshad", "desc": "Browser-based data explorer with summary statistics, correlation matrix, scatter plot and regression.", "scripts": ["xlsx", "tools", "studio"], "parent": "lab.html"} -->
+<section class="dark head"><div class="wrap"><p class="crumb"><a href="lab.html">All tools</a></p><h1>What does this dataset say?</h1><p class="lead">Upload a table to get summary statistics, correlations and a line through any two columns.</p><p style="margin-top:18px"><span class="status">Educational tool</span></p><p class="small" style="color:#cdd5d9;margin-top:8px">Formulas pass automated tests. Not validated on real company data.</p></div></section>
+<section class="band" id="tool-explore"><div class="wrap"><h2 class="hide">Try it</h2><p id="error" class="note-err" role="alert" hidden></p><div class="calc"><form><label for="data">A heading row, then your data</label><textarea id="data" class="" spellcheck="false">Week, Ads, Price, Visitors, Units, Returns
+1, 231, 19.4, 1423, 74, 3
+2, 887, 21.4, 2846, 190, 10
+3, 239, 19.3, 1354, 75, 7
+4, 374, 26.0, 1741, 63, 5
+5, 742, 21.3, 2674, 174, 9
+6, 226, 21.4, 1570, 80, 9
+7, 782, 22.0, 2685, 171, 9
+8, 362, 25.0, 1790, 68, 4
+9, 850, 22.5, 2878, 180, 12
+10, 754, 24.0, 2322, 113, 6
+11, 348, 25.0, 1980, 62, 1
+12, 760, 23.1, 2734, 170, 6
+13, 658, 23.5, 2232, 148, 8
+14, 880, 25.7, 2728, 136, 6
+15, 829, 19.0, 2917, 213, 12
+16, 645, 22.6, 2297, 130, 1
+17, 353, 18.0, 1669, 120, 7
+18, 767, 24.3, 2445, 140, 5
+19, 815, 19.6, 2531, 168, 12
+20, 530, 22.2, 1807, 96, 5
+21, 616, 21.9, 2365, 129, 8
+22, 737, 22.2, 2586, 186, 10
+23, 779, 18.7, 2357, 169, 9
+24, 364, 21.9, 1505, 76, 4
+25, 280, 23.0, 1659, 61, 0
+26, 744, 18.5, 2614, 203, 9
+27, 412, 24.7, 1465, 52, 5
+28, 323, 19.2, 1914, 118, 6
+29, 579, 25.2, 2111, 89, 3
+30, 541, 23.7, 2257, 111, 6</textarea><span class="hint">Paste from Excel or open a CSV. Text columns are skipped. The sample shop is made up.</span><div class="btns"><label class="file">Open CSV or Excel<input id="upload" type="file" accept=".csv,.txt,text/csv"></label><button class="btn line" id="reset" type="button">Reset to the sample</button></div><p class="small" style="margin-top:16px">The starting numbers are made up. What you type stays in your browser.</p></form><div><div class="fields"><div><label for="cx">Across</label><select id="cx" data-want="Ads"></select></div><div><label for="cy">Up</label><select id="cy" data-want="Units"></select></div></div><p class="verdict" id="verdict" aria-live="polite" style="margin-top:18px"></p><svg class="plot" id="chart" style="height:320px" role="img" aria-label="Scatter plot with a fitted line"></svg><p id="say" style="margin-top:12px"></p></div></div><h2 style="margin-top:48px">Summary</h2><div class="scroll"><table><thead><tr><th>Column</th><th class="n">Count</th><th class="n">Missing</th><th class="n">Mean</th><th class="n">Median</th><th class="n">SD</th><th class="n">Min</th><th class="n">Max</th></tr></thead><tbody id="stats"></tbody></table></div><h2 style="margin-top:48px">Correlations</h2><div class="scroll"><table><thead id="chead"></thead><tbody id="corr"></tbody></table></div><p class="small" style="margin-top:12px">Blue: they rise together. Coral: one falls as the other rises.</p><div class="btns"><button class="btn line" id="copy" type="button">Copy the table</button><button class="btn line" id="download" type="button">Download CSV</button></div><p id="done" role="status" class="small"></p></div></section>
+<section class="band pale"><div class="wrap"><div class="guide"><div><h2>The formula</h2><p class="formula">Slope = Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)²</p><p>The line minimizes the squared vertical distances to the points. Rows with a missing value in either column are left out. The rough range is the slope ± 2 standard errors.</p></div><div><h2>How to read the result</h2><ul><li>Look at the picture before the number. Very different pictures can share one correlation.</li><li>Compare the mean and the median. A gap suggests skewed data or outliers.</li></ul></div><div><h2>What it assumes</h2><ul><li>The relationship is close to a straight line.</li><li>Rows are separate observations.</li></ul></div><div><h2>Where it can mislead you</h2><ul><li>Correlation is not cause. A third factor may drive both.</li><li>With many columns, some will look related by chance.</li><li>Weekly data often shares a trend, which inflates correlations.</li></ul></div></div></div></section>
+<section class="band"><div class="wrap"><h2>Try this</h2><ol class="route"><li>Compare Price with Units, then Ads with Units. Which line explains more?</li><li>Change one value to something ten times too large. What happens to the line?</li></ol></div></section>
+<section class="band pale"><div class="wrap"><h2>Go further</h2><div class="btns"><a class="btn" href="tool-signal.html">Check a series for signals</a><a class="btn line" href="learn.html">Learning studio</a><a class="btn line" href="solution-business-analytics.html">Business analytics solutions</a></div></div></section>

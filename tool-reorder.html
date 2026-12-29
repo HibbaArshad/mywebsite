@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety stock and reorder point calculator | Hibba Arshad</title>
+<meta name="description" content="Safety stock and reorder point calculator for fixed or variable demand and lead time.">
+<meta name="theme-color" content="#101b2b">
+<link rel="canonical" href="https://hibbaarshad.github.io/mywebsite/tool-reorder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Safety stock and reorder point calculator | Hibba Arshad">
+<meta property="og:description" content="Safety stock and reorder point calculator for fixed or variable demand and lead time.">
+<meta property="og:url" content="https://hibbaarshad.github.io/mywebsite/tool-reorder.html">
+<meta property="og:image" content="https://hibbaarshad.github.io/mywebsite/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Hibba Arshad<small>Business analytics and applied mathematics</small></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <details><summary>Solutions</summary><div class="menu"><a href="solutions.html">All solutions</a><a href="solution-business-analytics.html">Business Analytics &amp; Intelligence</a><a href="solution-supply-chain.html">Supply Chain &amp; Inventory Optimization</a><a href="solution-forecasting.html">Forecasting &amp; Predictive Analytics</a><a href="solution-optimization.html">Mathematical Modelling &amp; Optimization</a><a href="solution-commercial.html">Commercial &amp; Strategic Analytics</a><a href="solution-ai.html">AI &amp; Process Automation</a></div></details>
+    <details class="here"><summary>Interactive Lab</summary><div class="menu"><a href="lab.html" aria-current="page">All tools</a><a href="lab.html#calculators">Business calculators</a><a href="lab.html#inventory">Inventory and supply chain</a><a href="lab.html#forecasting">Forecasting studio</a><a href="lab.html#data">Data analytics studio</a><a href="lab.html#optimization">Optimization and simulation</a><a href="lab.html#ai">AI and machine learning</a></div></details>
+    <a href="projects.html">Projects</a>
+    <details><summary>Learn</summary><div class="menu"><a href="mathematics.html">Mathematics behind decisions</a><a href="learn.html">Learning studio</a><a href="insights.html">Articles</a></div></details>
+    <details><summary>About</summary><div class="menu right"><a href="about.html">Background and skills</a><a href="research.html">Academic research</a><a href="publications.html">Publications</a><a href="about.html#cv">CV</a></div></details>
+    <a class="cta" href="contact.html">Contact</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="dark head"><div class="wrap"><p class="crumb"><a href="lab.html">All tools</a></p><h1>When should you reorder, and how much buffer do you need?</h1><p class="lead">Choose what varies: demand, delivery, both or neither. The formula changes with your answer.</p><p style="margin-top:18px"><span class="status">Educational tool</span></p><p class="small" style="color:#cdd5d9;margin-top:8px">Formulas pass automated tests. Not validated on real company data.</p></div></section>
+<section class="band" id="tool-reorder"><div class="wrap"><h2 class="hide">Try it</h2><p id="error" class="note-err" role="alert" hidden></p><div class="calc"><form><div class="fields"><div class="wide"><label for="case">What varies?</label><select id="case"><option value="both" selected>Demand and lead time</option><option value="demand">Demand only</option><option value="lead">Lead time only</option><option value="none">Nothing: both are fixed</option></select></div><div><label for="demand">Average daily demand</label><input id="demand" type="number" min="0" step="any" inputmode="decimal" value="40"><span class="hint">units a day</span></div><div id="w-demandSd"><label for="demandSd">Demand variation</label><input id="demandSd" type="number" min="0" step="any" inputmode="decimal" value="12"><span class="hint">standard deviation, units a day</span></div><div><label for="lead">Average lead time</label><input id="lead" type="number" min="0" step="any" inputmode="decimal" value="9"><span class="hint">days</span></div><div id="w-leadSd"><label for="leadSd">Lead-time variation</label><input id="leadSd" type="number" min="0" step="any" inputmode="decimal" value="2"><span class="hint">standard deviation, days</span></div><div><label for="service">Target cycle service level</label><input id="service" type="number" min="0" step="any" inputmode="decimal" value="95"><span class="hint">% of order cycles with no stock-out</span></div></div><div class="btns"><button class="btn line" id="reset" type="button">Reset to the sample</button></div><p class="small" style="margin-top:16px">The starting numbers are made up. What you type stays in your browser.</p></form><div class="out"><div class="nums" aria-live="polite"><div class="key"><b id="rop"></b>units: reorder point</div><div><b id="ss"></b>units: safety stock</div></div><p id="used" style="margin:18px 0 0;color:#fff;font-weight:700"></p><p id="say" style="margin:8px 0 0"></p><svg id="chart" role="img" aria-label="Safety stock for service levels from 80 to 99.7 percent"></svg><p style="margin:10px 0 0;font-size:15px">Safety stock at each service level. Coral: your target.</p></div></div><h2 style="margin-top:48px">What each service level needs</h2><div class="scroll" role="group" aria-label="Table" tabindex="0"><table class="wide-table"><thead><tr><th class=n>Cycle service</th><th class=n>z</th><th class=n>Safety stock</th><th class=n>Reorder point</th></tr></thead><tbody id="table"></tbody></table></div></div></section>
+<section class="band pale"><div class="wrap"><div class="guide"><div><h2>The formula</h2><div class="tex block">\sigma_{LT}^2=\bar L\,\sigma_d^2+\bar d^{\,2}\sigma_L^2,\qquad SS=z_\alpha\,\sigma_{LT},\qquad R=\bar d\,\bar L+SS</div><p>With a fixed lead time the second term disappears, and with fixed demand the first one does. z comes from the normal distribution. Results are rounded up.</p></div><div><h2>How to read the result</h2><ul><li>95% means about 19 in 20 cycles pass without a stock-out. It is not the share of units supplied.</li><li>Order when stock on hand plus stock on order reaches the reorder point.</li></ul></div><div><h2>What it assumes</h2><ul><li>Daily demand is independent from day to day, and independent of lead time.</li><li>Demand during the wait is roughly normal.</li><li>Stock is reviewed continuously.</li></ul></div><div><h2>Where it can mislead you</h2><ul><li>Items that rarely sell break the normal assumption.</li><li>Planned lead times often look better than actual ones. Use recorded deliveries.</li></ul></div></div></div></section>
+<section class="band"><div class="wrap"><h2>Try this</h2><ol class="route"><li>Switch between “Demand only” and “Lead time only”. Which one needs the larger buffer here?</li><li>Raise the target from 95% to 99.9%. How much more stock does it take?</li></ol></div></section>
+<section class="band pale"><div class="wrap"><h2>Go further</h2><div class="btns"><a class="btn" href="solution-supply-chain.html#model">Test it in the full model</a><a class="btn line" href="tool-lead-time.html">Compare two suppliers</a><a class="btn line" href="supply-chain-mathematics.html#uncertainty">See the derivation</a></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Hibba Arshad</strong><p>© <span id="year">2026</span> Hibba Arshad. A personal website, independent of any employer. All sample data is made up.</p></div>
+  <nav aria-label="Profiles"><a href="https://dblp.org/pid/401/7616" target="_blank" rel="noopener noreferrer">DBLP</a><a href="https://github.com/HibbaArshad" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/hibba-arshad2727" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
+</div></footer>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/site.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/supply.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/decision-tools.js"></script>
+<script src="js/math.js"></script>
+</body>
+</html>

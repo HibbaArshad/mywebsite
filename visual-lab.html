@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual mathematics lab | Hibba Arshad</title>
+<meta name="description" content="Interactive explainers on resolving sets, zero-divisor graphs, rough sets, reducts and neighbour attention.">
+<meta name="theme-color" content="#101b2b">
+<link rel="canonical" href="https://hibbaarshad.github.io/mywebsite/visual-lab.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Visual mathematics lab | Hibba Arshad">
+<meta property="og:description" content="Interactive explainers on resolving sets, zero-divisor graphs, rough sets, reducts and neighbour attention.">
+<meta property="og:url" content="https://hibbaarshad.github.io/mywebsite/visual-lab.html">
+<meta property="og:image" content="https://hibbaarshad.github.io/mywebsite/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Hibba Arshad<small>Business analytics and applied mathematics</small></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <details><summary>Solutions</summary><div class="menu"><a href="solutions.html">All solutions</a><a href="solution-business-analytics.html">Business Analytics &amp; Intelligence</a><a href="solution-supply-chain.html">Supply Chain &amp; Inventory Optimization</a><a href="solution-forecasting.html">Forecasting &amp; Predictive Analytics</a><a href="solution-optimization.html">Mathematical Modelling &amp; Optimization</a><a href="solution-commercial.html">Commercial &amp; Strategic Analytics</a><a href="solution-ai.html">AI &amp; Process Automation</a></div></details>
+    <details><summary>Interactive Lab</summary><div class="menu"><a href="lab.html">All tools</a><a href="lab.html#calculators">Business calculators</a><a href="lab.html#inventory">Inventory and supply chain</a><a href="lab.html#forecasting">Forecasting studio</a><a href="lab.html#data">Data analytics studio</a><a href="lab.html#optimization">Optimization and simulation</a><a href="lab.html#ai">AI and machine learning</a></div></details>
+    <a href="projects.html">Projects</a>
+    <details><summary>Learn</summary><div class="menu"><a href="mathematics.html">Mathematics behind decisions</a><a href="learn.html">Learning studio</a><a href="insights.html">Articles</a></div></details>
+    <details class="here"><summary>About</summary><div class="menu right"><a href="about.html">Background and skills</a><a href="research.html" aria-current="page">Academic research</a><a href="publications.html">Publications</a><a href="about.html#cv">CV</a></div></details>
+    <a class="cta" href="contact.html">Contact</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="dark head"><div class="wrap"><p class="crumb"><a href="research.html">Research</a></p><h1>What can you tell apart, and with how little?</h1><p class="lead">Four experiments on one question that runs through my academic research.</p></div></section>
+<section class="band pale" id="resolving"><div class="wrap"><div class="lab"><svg id="graph" viewBox="30 0 570 375" role="group" aria-label="Interactive graph with eight vertices"></svg>
+<div><h2>Resolving sets</h2><p>Can a few landmarks identify every point? Select vertices to make them landmarks (dark). Each vertex gets a code: its distance to every landmark.</p>
+<p class="verdict" id="verdict" aria-live="polite"></p><p id="groups-label">These vertices share a code, so they fall in the same granule:</p><ul class="groups" id="groups"></ul>
+<div class="btns"><button class="btn" id="solve" type="button">Show a smallest set</button><button class="btn line" id="clear" type="button">Start again</button></div></div></div><p class="small" style="margin-top:20px">If all codes differ, the landmarks form a resolving set. The smallest possible size is the metric dimension of the graph.</p></div></section>
+<section class="band" id="zero-divisors"><div class="wrap lab"><svg id="zd" viewBox="0 0 520 520" role="img" aria-label="Zero-divisor graph" style="background:var(--pale)"></svg><div><h2>Zero-divisor graphs</h2><p>In arithmetic modulo n, two non-zero numbers can multiply to zero: 3 × 4 = 0 modulo 12. Draw each such number as a point, and join two points when their product is zero.</p>
+<label for="zd-n">n = <output id="zd-out" for="zd-n">12</output></label><input id="zd-n" type="range" min="4" max="60" value="12" style="padding:0;accent-color:var(--blue)"><div class="btns" style="margin:8px 0 18px"><button class="btn" id="zd-play" type="button">Play</button><button class="btn line" id="zd-reset" type="button">Reset</button></div><p class="verdict" id="zd-say"></p><ul class="groups" id="zd-groups"></ul><dl class="record" id="zd-props"></dl>
+<p style="margin-top:16px">Points of one colour have the same greatest common divisor with n, so they connect to exactly the same other points. Try to find a graph with diameter above 3: a theorem of Anderson and Livingston says you can’t.</p><p class="small">Related paper: <a href="https://doi.org/10.1016/j.kjs.2024.100231" target="_blank" rel="noopener noreferrer">Granular computing in zero-divisor graphs of ℤ<sub>n</sub></a></p></div></div></section>
+<section class="band pale" id="reducts"><div class="wrap"><h2>Rough sets: which columns decide?</h2><p>Eight made-up products, and a decision about keeping each in stock. Switch columns off and see if the rest still explain every decision.</p>
+<div class="pick" id="rs-pick" style="margin:22px 0"></div><p class="verdict" id="rs-say" aria-live="polite"></p><div class="btns" style="margin:0 0 22px"><button class="btn" id="rs-solve" type="button">Show a reduct</button><button class="btn line" id="rs-all" type="button">Use all columns</button></div>
+<div class="scroll" role="group" aria-label="Table" tabindex="0"><table><thead id="rs-head"></thead><tbody id="rs-body"></tbody></table></div><p class="small" style="margin:14px 0 30px">Coral rows look identical on the chosen columns but have different decisions.</p><h3>Approximating the products we keep</h3><div class="cards" id="rs-sets" style="margin-top:12px"></div><p id="rs-acc" style="margin-top:18px"></p><p><a href="insight-reducts.html">Read more about reducts</a></p></div></section>
+<section class="band" id="attention"><div class="wrap lab"><svg id="at" viewBox="30 0 460 310" role="img" aria-label="Store 1 linked to four neighbours, with line width showing attention" style="background:var(--pale)"></svg><div><h2>Learning from neighbours</h2><p>A forecast for one store can use information from similar stores. How much should it listen to each? Attention turns similarity scores into weights that add up to 100%.</p>
+<label for="at-t">Focus (temperature) = <output id="at-out" for="at-t">0.50</output></label><input id="at-t" type="range" min="0.05" max="3" step="0.05" value="0.5" style="padding:0;accent-color:var(--blue)"><div class="btns" style="margin:8px 0 18px"><button class="btn line" id="at-reset" type="button">Reset</button></div><p class="verdict" id="at-say"></p>
+<div class="scroll" role="group" aria-label="Table" tabindex="0"><table><thead><tr><th>Neighbour</th><th class="n">Similarity</th><th class="n">Weight</th></tr></thead><tbody id="at-table"></tbody></table></div><p class="formula" style="margin-top:16px">weight<sub>j</sub> = exp(s<sub>j</sub> / T) ÷ Σ<sub>k</sub> exp(s<sub>k</sub> / T)</p><p class="small">This is a teaching model with made-up sales. The score here is a correlation. A graph attention network learns its scores from data instead.</p></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Hibba Arshad</strong><p>© <span id="year">2026</span> Hibba Arshad. A personal website, independent of any employer. All sample data is made up.</p></div>
+  <nav aria-label="Profiles"><a href="https://dblp.org/pid/401/7616" target="_blank" rel="noopener noreferrer">DBLP</a><a href="https://github.com/HibbaArshad" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/hibba-arshad2727" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/site.js"></script>
+<script src="js/visuals.js"></script>
+</body>
+</html>

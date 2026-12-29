@@ -1,0 +1,12 @@
+{
+  "supply-chain": [
+    "insight-safety-stock.html",
+    "insight-high-inventory.html",
+    "insight-accuracy-performance.html",
+    "insight-stockout-cost.html",
+    "insight-eoq-fails.html",
+    "insight-supplier-reliability.html",
+    "insight-forecasts-fail.html",
+    "insight-baselines.html"
+  ]
+}

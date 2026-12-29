@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why “ten days of stock” is the wrong rule | Hibba Arshad</title>
+<meta name="description" content="Two items can sell at the same rate and still need very different buffers.">
+<meta name="theme-color" content="#101b2b">
+<link rel="canonical" href="https://hibbaarshad.github.io/mywebsite/insight-safety-stock.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why “ten days of stock” is the wrong rule | Hibba Arshad">
+<meta property="og:description" content="Two items can sell at the same rate and still need very different buffers.">
+<meta property="og:url" content="https://hibbaarshad.github.io/mywebsite/insight-safety-stock.html">
+<meta property="og:image" content="https://hibbaarshad.github.io/mywebsite/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why “ten days of stock” is the wrong rule", "description": "Two items can sell at the same rate and still need very different buffers.", "author": {"@type": "Person", "name": "Hibba Arshad"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Hibba Arshad<small>Business analytics and applied mathematics</small></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <details><summary>Solutions</summary><div class="menu"><a href="solutions.html">All solutions</a><a href="solution-business-analytics.html">Business Analytics &amp; Intelligence</a><a href="solution-supply-chain.html">Supply Chain &amp; Inventory Optimization</a><a href="solution-forecasting.html">Forecasting &amp; Predictive Analytics</a><a href="solution-optimization.html">Mathematical Modelling &amp; Optimization</a><a href="solution-commercial.html">Commercial &amp; Strategic Analytics</a><a href="solution-ai.html">AI &amp; Process Automation</a></div></details>
+    <details><summary>Interactive Lab</summary><div class="menu"><a href="lab.html">All tools</a><a href="lab.html#calculators">Business calculators</a><a href="lab.html#inventory">Inventory and supply chain</a><a href="lab.html#forecasting">Forecasting studio</a><a href="lab.html#data">Data analytics studio</a><a href="lab.html#optimization">Optimization and simulation</a><a href="lab.html#ai">AI and machine learning</a></div></details>
+    <a href="projects.html">Projects</a>
+    <details class="here"><summary>Learn</summary><div class="menu"><a href="mathematics.html">Mathematics behind decisions</a><a href="learn.html">Learning studio</a><a href="insights.html" aria-current="page">Articles</a></div></details>
+    <details><summary>About</summary><div class="menu right"><a href="about.html">Background and skills</a><a href="research.html">Academic research</a><a href="publications.html">Publications</a><a href="about.html#cv">CV</a></div></details>
+    <a class="cta" href="contact.html">Contact</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="dark head"><div class="wrap"><p class="crumb"><a href="insights.html">All articles</a></p><h1>Why “ten days of stock” is the wrong rule</h1><p class="lead">Two items can sell at the same rate and still need very different buffers.</p></div></section>
+<section class="band"><div class="wrap"><article class="article"><p>Many stores hold a fixed number of days of stock for every item. The rule is easy to explain and easy to check. It also protects some items too much and others too little.</p>
+<h2>Same sales, different risk</h2><p>Take two made-up items. Both sell 40 units a day on average, and both take 9 days to arrive.</p><ul><li><b>Item A</b> is steady: daily demand varies by about 5 units and delivery by about 1 day.</li><li><b>Item B</b> is not: daily demand varies by about 25 units and delivery by about 4 days.</li></ul>
+<div class="key"><h3>Safety stock for a 95% service level</h3><div class="bars"><div class=""><span><b>Item A</b><b>71 units</b></span><i style="width:24.4%"></i></div><div class="hot"><span><b>Item B</b><b>291 units</b></span><i style="width:100%"></i></div></div></div>
+<p style="margin-top:1em">Item B needs about four times the buffer. A ten-day buffer gives both items 400 units, which is far more than Item A needs.</p>
+<h2>What drives the buffer</h2><p>Safety stock covers uncertainty, not average demand. Two things create that uncertainty: how much demand moves from day to day, and how much the delivery time moves from order to order. In Item B, unreliable delivery matters more than unsteady demand.</p>
+<p>That points to a useful question for the supplier. A more reliable delivery date can reduce stock without raising the risk of running out.</p>
+<h2>Where to begin</h2><ol><li>Record the real lead time of each order, not the promised one.</li><li>Measure how much daily or weekly demand varies.</li><li>Set the service level by how much a stock-out would hurt.</li></ol><p>For items that sell only now and then, this formula is a poor fit, and they need a separate method.</p><div class="btns"><a class="btn" href="tool-reorder.html">Try the calculator</a><a class="btn line" href="insights.html">More articles</a></div></article></div></section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Hibba Arshad</strong><p>© <span id="year">2026</span> Hibba Arshad. A personal website, independent of any employer. All sample data is made up.</p></div>
+  <nav aria-label="Profiles"><a href="https://dblp.org/pid/401/7616" target="_blank" rel="noopener noreferrer">DBLP</a><a href="https://github.com/HibbaArshad" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/hibba-arshad2727" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
+</div></footer>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business KPI dashboard | Hibba Arshad</title>
+<meta name="description" content="Interactive KPI dashboard with revenue, profit, margin, targets, CSV upload and what-if assumptions.">
+<meta name="theme-color" content="#101b2b">
+<link rel="canonical" href="https://hibbaarshad.github.io/mywebsite/tool-dashboard.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Business KPI dashboard | Hibba Arshad">
+<meta property="og:description" content="Interactive KPI dashboard with revenue, profit, margin, targets, CSV upload and what-if assumptions.">
+<meta property="og:url" content="https://hibbaarshad.github.io/mywebsite/tool-dashboard.html">
+<meta property="og:image" content="https://hibbaarshad.github.io/mywebsite/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Hibba Arshad<small>Business analytics and applied mathematics</small></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <details><summary>Solutions</summary><div class="menu"><a href="solutions.html">All solutions</a><a href="solution-business-analytics.html">Business Analytics &amp; Intelligence</a><a href="solution-supply-chain.html">Supply Chain &amp; Inventory Optimization</a><a href="solution-forecasting.html">Forecasting &amp; Predictive Analytics</a><a href="solution-optimization.html">Mathematical Modelling &amp; Optimization</a><a href="solution-commercial.html">Commercial &amp; Strategic Analytics</a><a href="solution-ai.html">AI &amp; Process Automation</a></div></details>
+    <details class="here"><summary>Interactive Lab</summary><div class="menu"><a href="lab.html" aria-current="page">All tools</a><a href="lab.html#calculators">Business calculators</a><a href="lab.html#inventory">Inventory and supply chain</a><a href="lab.html#forecasting">Forecasting studio</a><a href="lab.html#data">Data analytics studio</a><a href="lab.html#optimization">Optimization and simulation</a><a href="lab.html#ai">AI and machine learning</a></div></details>
+    <a href="projects.html">Projects</a>
+    <details><summary>Learn</summary><div class="menu"><a href="mathematics.html">Mathematics behind decisions</a><a href="learn.html">Learning studio</a><a href="insights.html">Articles</a></div></details>
+    <details><summary>About</summary><div class="menu right"><a href="about.html">Background and skills</a><a href="research.html">Academic research</a><a href="publications.html">Publications</a><a href="about.html#cv">CV</a></div></details>
+    <a class="cta" href="contact.html">Contact</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="dark head"><div class="wrap"><p class="crumb"><a href="lab.html">All tools</a></p><h1>How is the business doing, and where?</h1><p class="lead">Change the period, the category and your assumptions. Every figure and chart is recalculated.</p><p style="margin-top:18px"><span class="status">Educational tool</span></p><p class="small" style="color:#cdd5d9;margin-top:8px">Formulas pass automated tests. Not validated on real company data.</p></div></section>
+<section class="band" id="tool-dashboard"><div class="wrap"><h2 class="hide">Try it</h2><p id="error" class="note-err" role="alert" hidden></p><div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:26px"><div><label for="months">Period</label><select id="months"><option value="3">Last 3 months</option><option value="6">Last 6 months</option><option value="12" selected>Last 12 months</option><option value="24">Last 24 months</option></select></div><div><label for="group">Category</label><select id="group"><option value="">All categories</option></select></div><div><label for="dprice">What if prices change by</label><input id="dprice" type="number" step="any" value="0"><span class="hint">%, with sales volume unchanged</span></div><div><label for="dcost">What if costs change by</label><input id="dcost" type="number" step="any" value="0"><span class="hint">%</span></div></div><p class="verdict" id="verdict" aria-live="polite"></p><div class="tiles" id="tiles"></div><div class="calc"><div><h3>Revenue against target</h3><svg class="plot" id="chart" role="img" aria-label="Monthly revenue with target lines"></svg><p class="small">Bars: revenue, coral when below target. Dark lines: target.</p></div><div><h3>Profit by category</h3><div class="bars" id="bars"></div><h3 style="margin-top:28px">What stands out</h3><ul class="plain-list" id="notes"></ul></div></div><h2 style="margin-top:48px">Month by month</h2><div class="scroll" role="group" aria-label="Table" tabindex="0"><table><thead><tr><th>Month</th><th class="n">Revenue</th><th class="n">Target</th><th class="n">Cost</th><th class="n">Profit</th><th class="n">Margin</th></tr></thead><tbody id="table"></tbody></table></div><div class="btns"><button class="btn line" id="copy" type="button">Copy the table</button><button class="btn line" id="download" type="button">Download CSV</button></div><p id="done" role="status" class="small"></p><details class="raw"><summary>Use your own data</summary><form><label for="data">Month, category, revenue, cost, target</label><textarea id="data" class="" spellcheck="false">Month, Category, Revenue, Cost, Target
+2025-01, Online, 370100, 229500, 370000
+2025-01, Retail, 545500, 387300, 537000
+2025-01, Wholesale, 329000, 273100, 334000
+2025-01, Services, 213800, 96200, 211000
+2025-02, Online, 392800, 244400, 379000
+2025-02, Retail, 553400, 394100, 550000
+2025-02, Wholesale, 360600, 300100, 343000
+2025-02, Services, 211700, 95700, 216000
+2025-03, Online, 404400, 252500, 400000
+2025-03, Retail, 557000, 397900, 581000
+2025-03, Wholesale, 350200, 292200, 362000
+2025-03, Services, 231300, 105100, 228000
+2025-04, Online, 437200, 274000, 428000
+2025-04, Retail, 615200, 440900, 621000
+2025-04, Wholesale, 391400, 327400, 387000
+2025-04, Services, 271200, 123800, 244000
+2025-05, Online, 478800, 301100, 456000
+2025-05, Retail, 605600, 435300, 663000
+2025-05, Wholesale, 412200, 345700, 413000
+2025-05, Services, 264800, 121500, 261000
+2025-06, Online, 480300, 303100, 478000
+2025-06, Retail, 697100, 502600, 694000
+2025-06, Wholesale, 424500, 357000, 432000
+2025-06, Services, 266600, 122900, 273000
+2025-07, Online, 506900, 321000, 488000
+2025-07, Retail, 668100, 483200, 709000
+2025-07, Wholesale, 417900, 352400, 441000
+2025-07, Services, 285100, 132100, 279000
+2025-08, Online, 488400, 310300, 484000
+2025-08, Retail, 663400, 481200, 703000
+2025-08, Wholesale, 424800, 359100, 438000
+2025-08, Services, 295400, 137500, 276000
+2025-09, Online, 515500, 328700, 467000
+2025-09, Retail, 618400, 450000, 679000
+2025-09, Wholesale, 403900, 342400, 423000
+2025-09, Services, 284500, 133000, 267000
+2025-10, Online, 479300, 306600, 443000
+2025-10, Retail, 584200, 426400, 644000
+2025-10, Wholesale, 413400, 351300, 401000
+2025-10, Services, 262000, 123100, 253000
+2025-11, Online, 494300, 317300, 491000
+2025-11, Retail, 656300, 480400, 713000
+2025-11, Wholesale, 360300, 306900, 379000
+2025-11, Services, 256000, 120800, 240000
+2025-12, Online, 505100, 325400, 474000
+2025-12, Retail, 646000, 474300, 688000
+2025-12, Wholesale, 356900, 304900, 364000
+2025-12, Services, 250500, 118800, 230000
+2026-01, Online, 438100, 283200, 397000
+2026-01, Retail, 531300, 391200, 577000
+2026-01, Wholesale, 347600, 297700, 359000
+2026-01, Services, 262500, 125000, 227000
+2026-02, Online, 416600, 270200, 407000
+2026-02, Retail, 535500, 395500, 591000
+2026-02, Wholesale, 366500, 314700, 368000
+2026-02, Services, 259700, 124300, 232000
+2026-03, Online, 446400, 290500, 429000
+2026-03, Retail, 564200, 417900, 623000
+2026-03, Wholesale, 370100, 318600, 388000
+2026-03, Services, 270400, 130000, 245000
+2026-04, Online, 471800, 308100, 459000
+2026-04, Retail, 618700, 459700, 667000
+2026-04, Wholesale, 395100, 340900, 415000
+2026-04, Services, 309600, 149600, 262000
+2026-05, Online, 530500, 347600, 489000
+2026-05, Retail, 620200, 462200, 711000
+2026-05, Wholesale, 438600, 379500, 443000
+2026-05, Services, 322600, 156500, 280000
+2026-06, Online, 552900, 363500, 513000
+2026-06, Retail, 619200, 462800, 744000
+2026-06, Wholesale, 449100, 389600, 464000
+2026-06, Services, 347500, 169400, 293000
+2026-07, Online, 573200, 378100, 523000
+2026-07, Retail, 681600, 510900, 759000
+2026-07, Wholesale, 480000, 417400, 473000
+2026-07, Services, 351200, 171900, 299000
+2026-08, Online, 599300, 396600, 518000
+2026-08, Retail, 613500, 461200, 753000
+2026-08, Wholesale, 447600, 390200, 469000
+2026-08, Services, 315000, 154900, 296000
+2026-09, Online, 558700, 371000, 500000
+2026-09, Retail, 622800, 469600, 727000
+2026-09, Wholesale, 460700, 402700, 453000
+2026-09, Services, 331500, 163800, 286000
+2026-10, Online, 480400, 320000, 475000
+2026-10, Retail, 610500, 461700, 689000
+2026-10, Wholesale, 392600, 344000, 429000
+2026-10, Services, 306400, 152000, 271000
+2026-11, Online, 570300, 381200, 525000
+2026-11, Retail, 655600, 497200, 763000
+2026-11, Wholesale, 381700, 335300, 406000
+2026-11, Services, 307000, 153000, 256000
+2026-12, Online, 519200, 348200, 507000
+2026-12, Retail, 651800, 495800, 736000
+2026-12, Wholesale, 371000, 326700, 389000
+2026-12, Services, 295400, 147900, 246000</textarea><span class="hint">Months as YYYY-MM. The business shown is invented.</span><div class="btns"><label class="file">Open CSV or Excel<input id="upload" type="file" accept=".csv,.txt,text/csv"></label><button class="btn line" id="reset" type="button">Reset to the sample</button></div><p class="small" style="margin-top:16px">The starting numbers are made up. What you type stays in your browser.</p></form></details></div></section>
+<section class="band pale"><div class="wrap"><div class="guide"><div><h2>The formula</h2><p class="formula">Profit = revenue − cost</p><p class="formula">Margin = profit ÷ revenue</p><p class="formula">Growth = this period ÷ the same number of months before − 1</p><p>The notes under “What stands out” are written by fixed rules, not by AI.</p></div><div><h2>How to read the result</h2><ul><li>Read the target gap and the margin together. One can improve while the other falls.</li><li>Compare categories by margin as well as by profit.</li></ul></div><div><h2>What it assumes</h2><ul><li>Every category uses the same definitions.</li><li>The what-if applies to both periods, and customers don’t react to a price change.</li></ul></div><div><h2>Where it can mislead you</h2><ul><li>Comparing with the period before can hide a season. Use 12 months to avoid that.</li><li>Averages across categories can hide opposite trends.</li></ul></div></div></div></section>
+<section class="band"><div class="wrap"><h2>Try this</h2><ol class="route"><li>Raise all prices by 5%. How much of the target gap closes?</li><li>Choose one category. Does it tell the same story as the total?</li></ol></div></section>
+<section class="band pale"><div class="wrap"><h2>Go further</h2><div class="btns"><a class="btn" href="tool-variance.html">Explain a revenue gap</a><a class="btn line" href="tool-signal.html">Is this month unusual?</a><a class="btn line" href="solution-business-analytics.html">Business analytics solutions</a></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Hibba Arshad</strong><p>© <span id="year">2026</span> Hibba Arshad. A personal website, independent of any employer. All sample data is made up.</p></div>
+  <nav aria-label="Profiles"><a href="https://dblp.org/pid/401/7616" target="_blank" rel="noopener noreferrer">DBLP</a><a href="https://github.com/HibbaArshad" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/hibba-arshad2727" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
+</div></footer>
+<script src="js/calc.js"></script>
+<script src="js/site.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/studio.js"></script>
+</body>
+</html>
