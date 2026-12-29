@@ -12,7 +12,7 @@ Run `python3 -m http.server` in this folder and visit http://localhost:8000, or 
 | Page text | the matching file in `_build/pages/` | run `python3 _build/build.py` |
 | Menu or footer | `_build/layout.html` | run `python3 _build/build.py` |
 | Colors and type | `css/style.css` | nothing else |
-| A formula | `js/calc.js` or `js/supply.js` | run `npm test` |
+| A formula | `js/calc.js`, `js/supply.js` or `js/biz.js` | run `npm test` |
 | Related articles on the supply chain page | `_build/articles.json` | run `python3 _build/build.py` |
 
 Do not edit the `.html` files in the main folder: the build script overwrites them. It needs only Python 3.8 or later. The tests need Node 18 or later and no packages.
@@ -22,6 +22,7 @@ Do not edit the `.html` files in the main folder: the build script overwrites th
 - `js/calc.js`: general formulas, with no page code; `js/supply.js`: inventory and supply chain models. `tests/` checks both
 - `js/plan.js`: multi-warehouse plan, supplier records, dead stock, safety stock investment and purchase plan
 - `js/network-ui.js`: the multi-warehouse simulator; `js/plan-tools.js`: its related tools
+- `js/biz.js`: business analytics models; `js/biz-hub.js`: the decision twin, growth, pricing and questionnaire; `js/biz-tools.js`: nine tools; `js/biz-cases.js`: four cases; `js/charts.js`: shared charts
 - `js/flagship.js`: the reorder policy optimizer; `js/decision-tools.js`: supply chain tools
 - `js/xlsx.js`: reads Excel files in the browser; `js/math.js`: draws equations
 - `vendor/katex/`: KaTeX 0.19.4 for equations, with its license

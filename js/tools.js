@@ -13,7 +13,7 @@ function remember(key, ids, run) {
 }
 async function copy(text, status) { try { await navigator.clipboard.writeText(text); status.textContent = 'Copied.'; } catch { status.textContent = 'Copying was blocked. Please select the text and copy it.'; } }
 // File upload into a text box, plus Copy and Download buttons for the result table.
-function saveFile(name, body, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); $('done').textContent = 'Download started. If nothing appears, use Copy instead.'; }
+function saveFile(name, body, type, status = $('done')) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); status.textContent = 'Download started. If nothing appears, use Copy instead.'; }
 function tableTools(box, status, rows, name, changed) {
   $('upload').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
@@ -27,6 +27,7 @@ function tableTools(box, status, rows, name, changed) {
     saveFile(name, '\ufeff' + Calc.toCSV(rows()), 'text/csv');
   });
 }
+const advice = a => { if ($('advice')) $('advice').innerHTML = a.map(x => `<li>${esc(x)}</li>`).join(''); };
 const fail = msg => { $('error').textContent = msg; $('error').hidden = !msg; };
 const watch = (id, draw) => { const o = new ResizeObserver(draw); o.observe($(id)); };
 
@@ -94,6 +95,8 @@ if ($('tool-score')) {
     $('table').innerHTML = out.map(r => `<tr><td>${esc(r.name)}</td><td class="n"><b>${(r.score * 100).toFixed(1)}</b></td>${r.attain.map(a => `<td class="n ${a >= 1 ? 'up' : a < .85 ? 'down' : ''}">${pct(a, 0)}</td>`).join('')}<td>${r.attain[r.weakest] >= 1 ? 'All targets met' : esc(names[r.weakest])}</td></tr>`).join('');
     $('bars').innerHTML = out.map((r, i) => `<div class="${i === out.length - 1 && out.length > 1 ? 'hot' : ''}"><span><b>${esc(r.name)}</b><b>${(r.score * 100).toFixed(1)}</b></span><i style="width:${Math.min(100, r.score / 1.2 * 100)}%"></i></div>`).join('');
     const gap = names.map((x, k) => { const T = Calc.sum(rows.map(r => r.pairs[k][0])), A = Calc.sum(rows.map(r => r.pairs[k][1])); return [x, A - T, A / T]; });
+    const w0 = out.at(-1), m0 = [...gap].sort((a, b) => a[2] - b[2])[0], near = out.length > 1 && out[0].score - w0.score < .05;
+    advice(!out.length ? [] : [w0.attain[w0.weakest] >= 1 ? 'Every branch meets its targets. Check if the targets are still ambitious enough.' : `Start with ${w0.name}. Its weakest measure is ${names[w0.weakest]}, at ${pct(w0.attain[w0.weakest], 0)} of target.`, m0[2] < 1 ? `${m0[0]} is the weakest measure for the whole business (${pct(m0[2], 0)}). If most rows miss it, the cause is probably shared.` : 'All measures reach their target in total.', near ? 'The scores are close together. A ranking says little here.' : `Ask what ${out[0].name} does differently before you set new targets.`]);
     $('gaps').innerHTML = rows.length ? gap.map(([x, g, a]) => `<tr><td>${esc(x)}</td><td class="n ${g < 0 ? 'down' : 'up'}">${g > 0 ? '+' : ''}${fmt(g)}</td><td class="n">${pct(a)}</td></tr>`).join('') : '';
   };
   const save = remember('scorecard', ['data', 'weights'], run);
@@ -127,15 +130,18 @@ if ($('tool-price')) {
   const run = () => {
     const b = { price: val('price'), cost: val('cost'), fixed: val('fixed'), volume: val('volume') }, sc = ['1', '2'].map(k => ['dp', 'dc', 'dv'].map(x => val(x + k)));
     const bad = !(b.price > 0) ? 'Price must be above 0.' : !(b.cost >= 0) || !(b.fixed >= 0) ? 'Costs must be 0 or more.' : !(b.volume > 0) ? 'Volume must be above 0.' : sc.flat().some(x => !(x > -100)) ? 'Scenario changes must be above -100%.' : '';
-    fail(bad); if (bad) { $('table').innerHTML = $('bars').innerHTML = ''; $('verdict').textContent = $('need').textContent = ''; return; }
+    fail(bad); if (bad) { $('table').innerHTML = $('bars').innerHTML = ''; $('verdict').textContent = $('need').textContent = ''; advice([]); return; }
     const cols = [['Today', b], ...sc.map(([p, c, v], i) => [`Scenario ${i ? 'B' : 'A'}`, { price: b.price * (1 + p / 100), cost: b.cost * (1 + c / 100), fixed: b.fixed, volume: b.volume * (1 + v / 100) }])].map(([n, x]) => ({ n, ...x, ...Calc.pricing(x) }));
     const f = [['Price', r => fmt(r.price)], ['Unit cost', r => fmt(r.cost)], ['Volume', r => fmt(r.volume)], ['Revenue', r => money(r.revenue)], ['Contribution per unit', r => fmt(r.unit)], ['Contribution margin', r => pct(r.margin)], ['Markup on cost', r => Number.isFinite(r.markup) ? pct(r.markup) : 'n/a'], ['Break-even volume', r => Number.isFinite(r.breakEven) ? fmt(Math.ceil(r.breakEven - 1e-9)) : 'Never'], ['Margin of safety', r => Number.isFinite(r.safety) ? pct(r.safety) : 'None'], ['Profit', r => `<b>${money(r.profit)}</b>`]];
     $('table').innerHTML = f.map(([k, g]) => `<tr><td>${k}</td>${cols.map(r => `<td class="n">${g(r)}</td>`).join('')}</tr>`).join('');
     const best = cols.reduce((p, q) => q.profit > p.profit + 1e-9 ? q : p), max = Math.max(...cols.map(r => Math.abs(r.profit))) || 1;
     $('verdict').textContent = best.n === 'Today' ? 'Neither scenario beats today’s profit.' : `${best.n} gives the highest profit, ${money(best.profit - cols[0].profit)} more than today.`;
     $('bars').innerHTML = cols.map(r => `<div class="${r.profit < 0 ? 'hot' : ''}"><span><b>${r.n}</b><b>${money(r.profit)}</b></span><i style="width:${Math.abs(r.profit) / max * 100}%"></i></div>`).join('');
+    const at = cols[0], up = k => Calc.pricing({ price: b.price * (k === 0 ? 1.01 : 1), cost: b.cost * (k === 1 ? .99 : 1), fixed: b.fixed * (k === 3 ? .99 : 1), volume: b.volume * (k === 2 ? 1.01 : 1) }).profit - at.profit, lever = ['a 1% higher price', 'a 1% lower unit cost', '1% more volume', '1% lower fixed costs'].map((n, k) => [n, up(k)]).sort((x, y) => y[1] - x[1]);
+    advice([best.n === 'Today' ? 'Keep today’s price until you find a better idea. Both scenarios cost profit.' : `Test ${best.n} with a small group first. The volume change is your assumption, not a result.`, `Small steps compared: ${lever[0][0]} adds ${money(lever[0][1])}, and ${lever[1][0]} adds ${money(lever[1][1])}.`, cols.some(r => r.unit <= 0) ? 'At least one version sells below unit cost. Avoid it, unless it has a clear purpose and an end date.' : at.safety < .15 ? 'Today’s safety margin is thin. Lower fixed costs before you take a risk with price.' : 'Agree in advance on the volume at which you would stop the test.']);
     const need = Calc.volumeNeeded(b.price, b.cost, sc[0][0] / 100); $('need').textContent = sc[0][0] === 0 ? '' : b.price <= b.cost ? 'Today’s price does not cover the unit cost, so extra volume cannot help.' : need === Infinity ? 'At Scenario A’s price, each unit sells at or below cost, so no volume can make up for it.' : `Scenario A changes the price by ${sc[0][0]}%. With unit cost unchanged, volume ${need > 0 ? 'must rise by at least' : 'could fall by up to'} ${pct(Math.abs(need))} to keep the same total contribution.`;
   };
+  $('download').addEventListener('click', () => { const t = [...document.querySelectorAll('#table tr')].map(r => [...r.children].map(c => c.textContent)).map(r => /%$/.test(r[1]) ? [r[0] + ', %', ...r.slice(1).map(x => x.replace('%', ''))] : r).map(r => r.map((x, i) => i && /^-?[\d,.]+$/.test(x) ? Number(x.replace(/,/g, '')) : x)); if (t.length) saveFile('profit-scenarios.csv', '\ufeff' + Calc.toCSV([['Measure', 'Today', 'Scenario A', 'Scenario B'], ...t]), 'text/csv'); });
   remember('pricing', ['price', 'cost', 'fixed', 'volume', 'dp1', 'dc1', 'dv1', 'dp2', 'dc2', 'dv2'], run); run();
 }
 
