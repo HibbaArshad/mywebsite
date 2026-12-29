@@ -1,0 +1,32 @@
+// Run with: npm test   (Node 18 or later, nothing to install)
+const test = require('node:test'), assert = require('node:assert/strict'), C = require('../js/calc.js');
+const near = (a, b, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
+
+test('normal quantiles match published tables', () => { for (const [p, z] of [[.5, 0], [.9, 1.281552], [.95, 1.644854], [.975, 1.959964], [.99, 2.326348], [.999, 3.090232], [.01, -2.326348]]) near(C.normInv(p), z, 1e-5); assert.ok(Number.isNaN(C.normInv(1))); });
+test('reorder point: hand-worked example', () => { const r = C.reorder({ demand: 40, demandSd: 12, lead: 9, leadSd: 2, service: .95 }); near(r.spread, Math.sqrt(7696)); assert.equal(r.safety, 145); assert.equal(r.reorder, 505); });
+test('reorder point: no uncertainty means no buffer', () => assert.deepEqual([0, 1].map(k => C.reorder({ demand: 10, demandSd: 0, lead: 5, leadSd: 0, service: .99 })[['safety', 'reorder'][k]]), [0, 50]));
+test('EOQ: textbook example and optimality', () => { const e = C.eoq({ demand: 1000, orderCost: 10, holding: .5 }); near(e.q, 200); near(e.cost(200), 100); assert.ok(e.cost(190) > 100 && e.cost(210) > 100); });
+test('ABC/XYZ classes', () => { const r = C.abcxyz([{ name: 'a', cost: 80, demand: [1, 1] }, { name: 'b', cost: 15, demand: [2, 0] }, { name: 'c', cost: 5, demand: [1, 1] }, { name: 'd', cost: 9, demand: [0, 0] }]); assert.deepEqual(r.map(x => x.cls), ['AX', 'BZ', 'CX', 'CZ']); near(C.sum(r.map(x => x.share)), 1); });
+test('simulation: no randomness gives exact stock levels', () => { const s = C.simulate({ demand: 10, demandSd: 0, lead: 2, leadSd: 0, point: 30, quantity: 50, days: 200 }); assert.equal(s.fill, 1); assert.equal(s.stockoutDays, 0); assert.equal(s.series[0], 70); assert.equal(s.series[4], 30); assert.equal(s.series[7], 50); });
+test('simulation: stock is conserved and repeatable', () => { const a = { demand: 40, demandSd: 12, lead: 9, leadSd: 2, point: 300, quantity: 800, days: 365, seed: 7 }, s = C.simulate(a); assert.deepEqual(s, C.simulate(a)); assert.ok(Math.min(...s.series) >= 0 && s.lost > 0 && s.fill < 1); });
+test('simulation: a higher reorder point improves the fill rate', () => { const f = p => C.mean(Array.from({ length: 60 }, (_, i) => C.simulate({ demand: 40, demandSd: 12, lead: 9, leadSd: 2, point: p, quantity: 800, days: 365, seed: i + 1 }).fill)); assert.ok(f(505) > f(360) && f(360) > f(200)); });
+test('forecast methods on simple series', () => { assert.deepEqual(C.forecast['Last value']([1, 2, 5], 2), [5, 5]); assert.deepEqual(C.forecast['Three-month average']([9, 1, 2, 6], 1), [3]); C.forecast['Straight-line trend']([2, 4, 6, 8], 2).forEach((v, i) => near(v, 10 + 2 * i)); const y = [...Array(24).keys()]; assert.deepEqual(C.forecast['Same month last year'](y, 3), [12, 13, 14]); assert.equal(C.forecast['Same month last year']([1, 2], 1), null); near(C.smooth([10, 20], .5).level, 15); });
+test('error measures', () => { const e = C.errors([10, 20, 30], [12, 18, 33]); near(e.mae, 7 / 3); near(e.rmse, Math.sqrt(17 / 3)); near(e.wape, 7 / 60); near(e.bias, 3 / 60); });
+test('scorecard caps attainment', () => { const r = C.scorecard([{ weight: 60 }, { weight: 40 }], [{ name: 'x', pairs: [[100, 200], [50, 25]] }, { name: 'y', pairs: [[100, 100], [50, 50]] }]); assert.equal(r[0].name, 'y'); near(r[0].score, 1); near(r[1].score, 1.2 * .6 + .5 * .4); assert.equal(r[1].weakest, 1); });
+test('pricing, break-even and price cuts', () => { const p = C.pricing({ price: 100, cost: 70, fixed: 6000, volume: 300 }); near(p.margin, .3); near(p.markup, 30 / 70); near(p.breakEven, 200); near(p.profit, 3000); near(p.safety, 1 / 3); near(C.volumeNeeded(100, 70, -.1), .5); assert.equal(C.volumeNeeded(100, 70, -.4), Infinity); });
+test('price-volume split adds up', () => { const v = C.priceVolume({ targetUnits: 1000, targetPrice: 500, units: 1080, price: 455 }); assert.deepEqual(v, { volume: 40000, price: -48600, total: -8600 }); });
+test('Wilson interval: published value and edges', () => { const w = C.wilson(10, 20); near(w.low, .2993, 1e-4); near(w.high, .7007, 1e-4); near(C.wilson(0, 10).low, 0); near(C.wilson(0, 10).high, .2775, 1e-4); });
+test('claim rates flag only clear differences', () => { const r = C.claimRates([{ name: 'a', units: 1000, claims: 40 }, { name: 'b', units: 1000, claims: 100 }, { name: 'c', units: 20, claims: 2 }]); assert.deepEqual(r.rows.map(x => x.signal), ['lower', 'higher', 'unclear']); });
+test('rough sets: Pawlak-style example', () => { const T = [['h', 'y'], ['h', 'y'], ['n', 'y'], ['v', 'n'], ['v', 'n']]; const a = C.approximate(T, [0, 1], [0, 2, 3, 4]); assert.deepEqual(a.lower, [2, 3, 4]); assert.deepEqual(a.upper, [0, 1, 2, 3, 4]); assert.deepEqual(a.boundary, [0, 1]); near(a.accuracy, .6); });
+test('reducts: XOR needs both columns, a copy column gives two reducts', () => { assert.deepEqual(C.reducts([[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]], [0, 1], 2), [[0, 1]]); assert.deepEqual(C.reducts([[0, 0, 0], [1, 1, 1]], [0, 1], 2), [[0], [1]]); });
+test('zero-divisor graphs: known facts for every n up to 100', () => {
+  for (let n = 4; n <= 100; n++) {
+    const g = C.zeroDivisorGraph(n); let phi = 0; for (let x = 1; x < n; x++) if (C.gcd(x, n) === 1) phi++;
+    assert.equal(g.v.length, n - 1 - phi);
+    if (g.v.length) { const p = C.graphProperties(g.v, g.e); assert.ok(p.connected && p.diameter <= 3, `n=${n}`); }       // Anderson and Livingston, 1999
+  }
+  assert.equal(C.zeroDivisorGraph(12).e.length, 8); assert.equal(C.zeroDivisorGraph(7).v.length, 0);
+});
+test('zero-divisor graphs: vertices in one class have the same other neighbours', () => { for (const n of [12, 30, 36, 60]) { const { e, classes } = C.zeroDivisorGraph(n), N = (x, y) => e.filter(p => p.includes(x)).map(p => p[0] === x ? p[1] : p[0]).filter(z => z !== y).sort().join(); for (const g of Object.values(classes)) for (const x of g) assert.equal(N(g[0], x), N(x, g[0])); } });
+test('softmax and correlation', () => { near(C.sum(C.softmax([1, 2, 3], .5)), 1); near(C.softmax([0, Math.log(3)])[1], .75); near(C.correlation([1, 2, 3], [2, 4, 6]), 1); assert.equal(C.correlation([1, 1], [2, 3]), 0); });
+test('CSV reading, writing and formula safety', () => { assert.deepEqual(C.parseCSV('a,"b, c",3\r\n\n"x ""y""",,1'), [['a', 'b, c', '3'], ['x "y"', '', '1']]); assert.deepEqual(C.parseCSV('a\tb\n1\t2'), [['a', 'b'], ['1', '2']]); assert.equal(C.toCSV([['=1+1', -5, 'a,b']]), "'=1+1,-5,\"a,b\""); });

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecasting &amp; Predictive Analytics | Hibba Arshad</title>
+<meta name="description" content="Forecasting and demand planning: seasonality, validation, error and ranges, with a working studio.">
+<meta name="theme-color" content="#101b2b">
+<link rel="canonical" href="https://hibbaarshad.github.io/mywebsite/solution-forecasting.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Forecasting &amp; Predictive Analytics | Hibba Arshad">
+<meta property="og:description" content="Forecasting and demand planning: seasonality, validation, error and ranges, with a working studio.">
+<meta property="og:url" content="https://hibbaarshad.github.io/mywebsite/solution-forecasting.html">
+<meta property="og:image" content="https://hibbaarshad.github.io/mywebsite/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Hibba Arshad<small>Business analytics and applied mathematics</small></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <details class="here"><summary>Solutions</summary><div class="menu"><a href="solutions.html" aria-current="page">All solutions</a><a href="solution-business-analytics.html">Business Analytics &amp; Intelligence</a><a href="solution-supply-chain.html">Supply Chain &amp; Inventory Optimization</a><a href="solution-forecasting.html">Forecasting &amp; Predictive Analytics</a><a href="solution-optimization.html">Mathematical Modelling &amp; Optimization</a><a href="solution-commercial.html">Commercial &amp; Strategic Analytics</a><a href="solution-ai.html">AI &amp; Process Automation</a></div></details>
+    <details><summary>Interactive Lab</summary><div class="menu"><a href="lab.html">All tools</a><a href="lab.html#calculators">Business calculators</a><a href="lab.html#inventory">Inventory and supply chain</a><a href="lab.html#forecasting">Forecasting studio</a><a href="lab.html#data">Data analytics studio</a><a href="lab.html#optimization">Optimization and simulation</a><a href="lab.html#ai">AI and machine learning</a></div></details>
+    <a href="projects.html">Projects</a>
+    <details><summary>Learn</summary><div class="menu"><a href="mathematics.html">Mathematics behind decisions</a><a href="learn.html">Learning studio</a><a href="insights.html">Articles</a></div></details>
+    <details><summary>About</summary><div class="menu right"><a href="about.html">Background and skills</a><a href="research.html">Academic research</a><a href="publications.html">Publications</a><a href="about.html#cv">CV</a></div></details>
+    <a class="cta" href="contact.html">Contact</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="dark head"><div class="wrap"><p class="crumb"><a href="solutions.html">All solutions</a></p><h1>How much will we sell, and how wrong could we be?</h1><p class="lead">A forecast without its error is only half an answer.</p></div></section>
+<section class="band"><div class="wrap"><div class="two-col"><div><h2>The problem</h2><p>Next month’s plan is last month’s number plus a guess. Nobody records the guess, so nobody learns if it was good.</p></div><div><h2>Why it matters</h2><p>Purchasing, staffing and cash all follow the forecast. One that is always too high fills the warehouse. One that is always too low loses sales.</p></div></div></div></section>
+<section class="band pale"><div class="wrap"><h2>A worked example</h2><p class="small">Made-up numbers that show the method. This is not a client result.</p><div class="example split"><div><h3>Seven methods, three fair tests</h3><p>The sample series has a yearly season and slow growth. Each method predicted three months at a time, from three starting points, using only earlier data.</p><p>“Trend and season (Holt–Winters)” missed by 1.8% of demand. Repeating the last value missed by 16.0%. Knowing the season mattered more than anything else.</p></div><div><h3>Error (WAPE)</h3><div class="bars"><div class=""><span><b>Trend and season (Holt–Winters)</b><b>1.8%</b></span><i style="width:7.8%"></i></div><div class=""><span><b>Same month last year</b><b>6.6%</b></span><i style="width:28.7%"></i></div><div class=""><span><b>Straight-line trend</b><b>15.4%</b></span><i style="width:66.9%"></i></div><div class=""><span><b>Last value</b><b>16.0%</b></span><i style="width:69.3%"></i></div><div class=""><span><b>Exponential smoothing</b><b>16.0%</b></span><i style="width:69.3%"></i></div><div class=""><span><b>Moving trend (Holt)</b><b>17.9%</b></span><i style="width:77.5%"></i></div><div class="hot"><span><b>Three-month average</b><b>23.1%</b></span><i style="width:100.0%"></i></div></div></div></div></div></section>
+<section class="band"><div class="wrap"><h2>Key ideas</h2><dl class="terms"><div><dt>Demand forecasting</dt><dd>Units needed, by item and period.</dd></div><div><dt>Sales forecasting</dt><dd>Revenue, with price and promotions in mind.</dd></div><div><dt>Time-series analysis</dt><dd>Trend, season and noise, taken apart.</dd></div><div><dt>Seasonal forecasting</dt><dd>Methods that repeat the yearly rhythm.</dd></div><div><dt>Probabilistic forecasting</dt><dd>A range with chances, not one number.</dd></div><div><dt>Predictive modelling</dt><dd>Using drivers such as price or weather.</dd></div><div><dt>Machine learning forecasting</dt><dd>Learning shared patterns from many series.</dd></div><div><dt>Scenario-based projections</dt><dd>What the plan looks like if an assumption changes.</dd></div></dl></div></section>
+<section class="band"><div class="wrap"><div class="callout"><div><h2>Demand forecasting studio</h2><p>Paste your monthly demand or open a CSV. Seven methods compete on months they have not seen.</p></div><a class="btn" href="tool-forecast.html">Open the tool</a></div></div></section>
+<section class="band pale"><div class="wrap"><h2>Questions and methods</h2><div class="scroll" role="group" aria-label="Table" tabindex="0"><table><thead><tr><th>Business question</th><th>Method</th><th>What it tells you</th></tr></thead><tbody><tr><td>Is there a season?</td><td>Decomposition</td><td>The pattern to expect</td></tr><tr><td>Is a complex model worth it?</td><td>Comparison with a simple baseline</td><td>The real improvement</td></tr><tr><td>How wrong could we be?</td><td>Time-based validation</td><td>Typical error on unseen months</td></tr><tr><td>Do we lean one way?</td><td>Bias tracking</td><td>Steady over- or under-forecasting</td></tr><tr><td>Can more data help?</td><td>Machine learning</td><td>Patterns across many products</td></tr></tbody></table></div></div></section>
+<section class="band"><div class="wrap"><div class="two-col"><div><h2>Data to start with</h2><ul><li>Two years or more of monthly demand</li><li>Promotions and price changes</li><li>Months with no stock</li><li>Past forecasts, if saved</li></ul></div><div><h2>What could be delivered</h2><ul><li>A tested baseline for each product group</li><li>A forecast with ranges</li><li>A monthly accuracy report</li></ul></div><div><h2>How to judge success</h2><ul><li>WAPE on unseen months</li><li>Bias close to zero</li><li>Improvement over the baseline</li></ul></div><div><h2>Where I stand</h2><p>I have published learning notebooks on time series and prediction, and forecasting with machine learning is part of my current research. No research results are shown here before publication.</p></div></div></div></section>
+<section class="band pale"><div class="wrap"><h2>Go further</h2><div class="btns"><a class="btn" href="mathematics.html#statistics">The statistics behind it</a><a class="btn line" href="insight-forecasts-fail.html">Read: why forecasts fail</a><a class="btn line" href="insight-baselines.html">Read: beat the simple forecast</a></div></div></section>
+<section class="dark band"><div class="wrap"><h2>Facing a problem like this?</h2><p class="lead">Describe the decision and the data you have. I’ll say honestly if I think I can help.</p><div class="btns"><a class="btn" href="contact.html">Prepare a message</a><a class="btn line" href="https://www.linkedin.com/in/hibba-arshad2727">Find me on LinkedIn</a></div></div></section>
+</main>
+<footer><div class="wrap">
+  <div><strong>Hibba Arshad</strong><p>© <span id="year">2026</span> Hibba Arshad. A personal website, independent of any employer. All sample data is made up.</p></div>
+  <nav aria-label="Profiles"><a href="https://dblp.org/pid/401/7616" target="_blank" rel="noopener noreferrer">DBLP</a><a href="https://github.com/HibbaArshad" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/hibba-arshad2727" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
+</div></footer>
+<script src="js/site.js"></script>
+</body>
+</html>
