@@ -32,7 +32,7 @@ for page in sorted((here / "pages").glob("*.html")):
     s = json.loads(settings)
     url = BASE + ("" if page.name == "index.html" else page.name)
     math = "math" in s
-    scripts = ("" if not math else '<script src="vendor/katex/katex.min.js"></script>\n') + "\n".join(f'<script src="js/{n}.js"></script>' for n in [*(["calc"] if s.get("scripts") else []), "site", *s.get("scripts", []), *(["math"] if math else [])])
+    scripts = ("" if not math else '<script src="vendor/katex/katex.min.js"></script>\n') + "\n".join(f'<script src="js/{n}.js"></script>' for n in [*(["calc"] if s.get("scripts") else []), "site", "motion", *s.get("scripts", []), *(["math"] if math else [])])
     html = layout
     # Mark the current page in the menu; sub-pages mark their parent.
     parent = s.get("parent", page.name)

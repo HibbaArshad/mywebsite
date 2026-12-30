@@ -29,6 +29,8 @@
   const setFlat = f => { flat = f; $('f-view').textContent = f ? 'Show in 3D' : 'Show in 2D'; ['f-in', 'f-out', 'f-left', 'f-right'].forEach(i => { $(i).disabled = f; }); paint(); };
   $('f-view').addEventListener('click', () => setFlat(!flat)); $('f-in').addEventListener('click', () => { zoom = Math.min(2, zoom * 1.15); paint(); }); $('f-out').addEventListener('click', () => { zoom = Math.max(.6, zoom / 1.15); paint(); }); $('f-left').addEventListener('click', () => { turn -= .25; paint(); }); $('f-right').addEventListener('click', () => { turn += .25; paint(); });
   const box = new ResizeObserver(() => { W = cv.clientWidth; H = cv.clientHeight; const d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); paint(); }); box.observe(cv);
+  let hold = false; cv.addEventListener('pointerenter', () => { hold = true; }); cv.addEventListener('pointerleave', () => { hold = false; });
+  Motion.loop(cv, (t, dt) => { if (flat || hold || !grid) return; turn += Math.cos(t * .3) * dt * .12; paint(); });
 
   // ---------- Simulation chart ----------
   const chart = () => {

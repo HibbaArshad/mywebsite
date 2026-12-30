@@ -43,6 +43,16 @@ The tests compare results with published or independent values: normal tables, t
 | Net present value and rate of return | Textbook cash flows |
 | Diagnostics | A sample file with planted errors, duplicates, outliers and missing costs |
 
+### Movement
+| Check | Result |
+|---|---|
+| 12 looping illustrations | All move, and all stop with their pause button |
+| Device set to reduced motion | Everything starts still and moves after Play |
+| Speed of the 900-point picture (Chromium, desktop) | About 60 frames a second |
+| Result charts | Drawn once when they appear, then glide to each new result |
+
+Between two market situations, the 900 points move along a straight path. The positions at each stop are calculated by the model.
+
 ## Known approximations
 - The cost formula assumes normal demand during the lead time and an order exactly at the reorder point. Stock is checked daily in the simulation, so simulated service is somewhat lower (91% against 95% in the base case).
 - In seasonal, surge and disruption scenarios, the formulas use average values. The page says so and points to the simulation.
@@ -61,4 +71,4 @@ The tests compare results with published or independent values: normal tables, t
 ## Not tested
 - Safari and Firefox, which could not be installed in the build environment
 - Real phones, and screen readers with a person
-- The business analytics page on the live GitHub Pages address, until its branch is merged
+- The moving illustrations on the live GitHub Pages address, until their branch is merged
