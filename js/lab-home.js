@@ -9,6 +9,9 @@
     $('bench-say').textContent = s >= .999 ? `${now} units of buffer. The last tenths of a percent are the most expensive.` : `${now} units of buffer. One more point of service costs ${next - now} more.`;
   };
   slider.addEventListener('input', draw); const size = new ResizeObserver(draw); size.observe(svg); draw();
+  // A second point travels along the curve, slower where each unit buys less service.
+  const ride = t => { const path = svg.querySelector('path[stroke="#2458e6"]'); if (!path) return; let dot = svg.querySelector('.rider'); if (!dot) { dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dot.setAttribute('class', 'rider'); dot.setAttribute('r', 6); dot.setAttribute('fill', '#fff'); dot.setAttribute('stroke', '#2458e6'); dot.setAttribute('stroke-width', 4); svg.append(dot); } const p = path.getPointAtLength(path.getTotalLength() * (.5 - .5 * Math.cos(t * .7))); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); };
+  Motion.loop(svg, ride);
 
   const cards = [...document.querySelectorAll('.shelf li')], shelves = [...document.querySelectorAll('.shelf')];
   const run = () => {

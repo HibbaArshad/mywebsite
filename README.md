@@ -27,6 +27,7 @@ Do not edit the `.html` files in the main folder: the build script overwrites th
 - `js/xlsx.js`: reads Excel files in the browser; `js/math.js`: draws equations
 - `vendor/katex/`: KaTeX 0.19.4 for equations, with its license
 - `_build/cases.js`: recalculates the figures in the case studies (`node _build/cases.js`)
+- `js/motion.js`: movement for all illustrations, with pause buttons. Add `data-move="slope"`, `curve`, `plan`, `strategies` or `futures` to a picture
 - `js/site.js`: menu, contact address and filters
 - `js/tools.js`, `js/lab-tools.js`, `js/studio.js`: tool interfaces
 - `js/surface.js`: the 3D cost surface on the home page

@@ -98,7 +98,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}footer nav a{color:#fff;padd
 @media(max-width:760px){.split,.lab,.calc,.paths,.serv,.jobs,.topics,.service{grid-template-columns:minmax(0,1fr)}.jobs{gap:28px}
  .rows>li{grid-template-columns:minmax(0,1fr)}.doi{margin:0}.facts{gap:14px}.facts dd{font-size:15px}}
 @media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html:not(.move) *,html:not(.move) *::before,html:not(.move) *::after{animation:none!important;transition:none!important}}
 .bars span b:last-child{flex:none}.formula{font-size:15.5px;padding-inline:12px}
 
 /* hubs, tools and articles */
@@ -197,7 +197,7 @@ details.raw{border:1px solid var(--line);border-radius:12px;padding:0 18px;margi
 /* supply chain page, second version */
 .problems,.inds,.advice,.toolgrid{list-style:none;margin:32px 0 0;padding:0}.problems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}.problems li{border-top:3px solid var(--coral);padding-top:18px}.problems h3{margin:0 0 6px}.problems p{margin:0 0 8px;color:var(--soft)}.problems a,.inds a{font-weight:700;display:inline-block;padding-block:6px}
 .netbox{padding:28px;margin-top:22px}.netbox #n-say{font-size:19px;margin:0 0 8px;max-width:none}.netbox #n-map{display:block;width:100%;height:500px}.netfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px}.netfoot .keys{margin:0;font-size:15px}.netfoot .plain[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
-.flow{stroke-dasharray:9 7;animation:flow 1.1s linear infinite}@keyframes flow{to{stroke-dashoffset:-16}}@media(prefers-reduced-motion:reduce){.flow{animation:none;stroke-dasharray:none}}
+.flow{stroke-dasharray:9 7;animation:flow 1.1s linear infinite}@keyframes flow{to{stroke-dashoffset:-16}}@media(prefers-reduced-motion:reduce){html:not(.move) .flow{animation:none;stroke-dasharray:none}}
 .advice{margin-top:14px}.advice li{display:grid;grid-template-columns:150px minmax(0,1fr) 220px;gap:6px 36px;padding:20px 0;border-top:1px solid var(--line)}.advice h4{margin:0;font-size:21px}.advice p{margin:0 0 6px}.act{display:inline-block;min-width:92px;margin-right:8px;padding:2px 12px;border-radius:99px;text-align:center;font-size:15.5px}.act.buy{background:#d3f1f9;color:#0b4757}.act.get{background:#d9f5e8;color:#0d4f34}.act.give{background:#ffe1d9;color:#7a2413}.act.keep{background:#e6eaf0;color:#2b3b54}.nums2 b{font-size:20px}.nums2 span{display:block;color:var(--soft);font-size:15px}
 .win td{background:#eef3ff}.inputs input{min-width:92px;padding:9px 10px}.inputs td:first-child input{min-width:120px}.inputs td{padding:6px 8px 6px 0}.sums.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;counter-reset:t}.toolgrid li{border-top:1px solid var(--line);padding:18px 0}.toolgrid a{font:750 21px/1.3 "Red Hat Display",Figtree,sans-serif}.toolgrid span{display:block;color:var(--soft);margin-top:3px}
@@ -221,3 +221,7 @@ textarea.tall{min-height:320px}
 input[type=range]{min-height:28px}
 @media(max-width:1060px){.twin{grid-template-columns:minmax(0,1fr)}.twin form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}.six,.toolgrid.three,.inds.five{grid-template-columns:repeat(2,minmax(0,1fr))}.stair{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 4px}}
 @media(max-width:760px){.hero figure text{font-size:25px}.chal,.six,.toolgrid.three,.inds.five,.pair,.thirds,.thirds.two,.stair,.twin form,.picks{grid-template-columns:minmax(0,1fr)}.stair li{grid-template-rows:auto 8px}.sub{margin-top:40px;font-size:25px}}
+
+/* movement */
+.still .flow{animation-play-state:paused}
+.mv{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0;border:0;background:none;font:inherit;font-size:14.5px;color:var(--soft);cursor:pointer}.mv svg,.fig .mv svg,.bench .mv svg{display:block;flex:none;width:13px;height:13px;margin:0}.mv{white-space:nowrap}.mv:hover{text-decoration:underline}.dark .mv,.out .mv,.netbox .mv{color:#cbd5e3}.dark .bench .mv{color:var(--soft)}
