@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://hibbaarshad.github.io/mywebsite/about.html</loc></url>
+<url><loc>https://hibbaarshad.github.io/mywebsite/business-cases.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/contact.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/insight-accuracy-performance.html</loc></url>
@@ -38,13 +39,19 @@
 <url><loc>https://hibbaarshad.github.io/mywebsite/supply-chain-mathematics.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/supply-chain-methods.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-abc-xyz.html</loc></url>
+<url><loc>https://hibbaarshad.github.io/mywebsite/tool-allocation.html</loc></url>
+<url><loc>https://hibbaarshad.github.io/mywebsite/tool-break-even.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-budget.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-capital-optimizer.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-claims.html</loc></url>
+<url><loc>https://hibbaarshad.github.io/mywebsite/tool-clv.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-dashboard.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-dead-stock.html</loc></url>
+<url><loc>https://hibbaarshad.github.io/mywebsite/tool-decision.html</loc></url>
+<url><loc>https://hibbaarshad.github.io/mywebsite/tool-diagnostics.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-eoq.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-explore.html</loc></url>
+<url><loc>https://hibbaarshad.github.io/mywebsite/tool-feasibility.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-forecast.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-lead-time.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-lp.html</loc></url>
@@ -57,8 +64,11 @@
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-reducts.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-reorder-policy.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-reorder.html</loc></url>
+<url><loc>https://hibbaarshad.github.io/mywebsite/tool-rfm.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-risk.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-scorecard.html</loc></url>
+<url><loc>https://hibbaarshad.github.io/mywebsite/tool-segmentation.html</loc></url>
+<url><loc>https://hibbaarshad.github.io/mywebsite/tool-sensitivity.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-signal.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-simulator.html</loc></url>
 <url><loc>https://hibbaarshad.github.io/mywebsite/tool-slow-movers.html</loc></url>

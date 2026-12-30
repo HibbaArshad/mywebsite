@@ -1,0 +1,56 @@
+<!-- {"math": true, "title": "Customer segmentation tool | Hibba Arshad", "desc": "Customer segmentation with k-means, automatic number of groups and a quality score.", "scripts": ["xlsx", "charts", "biz", "tools", "biz-tools"], "parent": "lab.html"} -->
+<section class="dark head"><div class="wrap"><p class="crumb"><a href="lab.html">All tools</a></p><h1>Which customers are alike?</h1><p class="lead">The tool looks for natural groups in your own measures. It also tells you when there are none.</p><p style="margin-top:18px"><span class="status">Educational tool</span></p><p class="small" style="color:#cdd5d9;margin-top:8px">Formulas pass automated tests. Not validated on real company data.</p></div></section>
+<section class="band" id="tool-segment"><div class="wrap"><h2 class="hide">Try it</h2><p id="error" class="note-err" role="alert" hidden></p><div class="calc"><form><label for="data">Customer, then two to eight measures</label><textarea id="data" class="tall" spellcheck="false">Customer, Yearly spend, Orders, Discount %, Support hours
+C01, 9672, 21, 14.4, 12.0
+C02, 10167, 15, 13.5, 9.0
+C03, 7746, 12, 9.5, 9.9
+C04, 10204, 19, 13.4, 10.1
+C05, 10407, 14, 8.0, 12.2
+C06, 8359, 15, 11.6, 17.3
+C07, 11310, 16, 9.7, 11.8
+C08, 7544, 18, 8.8, 9.1
+C09, 10934, 12, 12.5, 9.8
+C10, 10966, 13, 13.8, 15.1
+C11, 6442, 12, 13.3, 7.5
+C12, 6706, 19, 14.5, 12.4
+C13, 11253, 16, 10.4, 2.7
+C14, 10181, 11, 12.4, 10.5
+C15, 1989, 6, 7.3, 2.6
+C16, 1793, 6, 3.3, 2.4
+C17, 3075, 6, 2.8, 2.6
+C18, 1894, 8, 4.1, 1.8
+C19, 2351, 6, 0, 0.6
+C20, 2864, 8, 2.9, 2.1
+C21, 2643, 5, 4.1, 2.6
+C22, 2661, 7, 0.8, 2.2
+C23, 2235, 5, 3.8, 2.1
+C24, 3095, 7, 0.5, 2.8
+C25, 1784, 6, 3.8, 2.0
+C26, 2884, 6, 0.8, 2.5
+C27, 2581, 5, 3.2, 2.0
+C28, 2783, 5, 3.4, 1.9
+C29, 3457, 6, 5.9, 2.0
+C30, 3203, 9, 2.1, 2.1
+C31, 2119, 5, 1.7, 2.1
+C32, 3094, 7, 1.9, 2.1
+C33, 1824, 7, 2.5, 1.3
+C34, 2214, 7, 3.2, 2.4
+C35, 1274, 19, 17.5, 2.7
+C36, 1354, 18, 16.5, 6.2
+C37, 2011, 23, 18.1, 3.2
+C38, 1348, 16, 18.3, 6.8
+C39, 1385, 13, 21.0, 5.1
+C40, 1788, 15, 23.6, 3.1
+C41, 1439, 21, 12.2, 3.8
+C42, 946, 24, 19.6, 3.5
+C43, 904, 12, 18.4, 3.8
+C44, 1505, 16, 14.2, 7.8
+C45, 1539, 15, 17.2, 7.0
+C46, 1634, 13, 21.3, 4.1
+C47, 1564, 14, 16.5, 6.2
+C48, 1057, 18, 18.9, 4.0
+C49, 1813, 20, 17.7, 6.6
+C50, 1790, 23, 17.7, 6.2</textarea><span class="hint">The first row holds the names of the measures. All customers are invented.</span><div class="fields" style="margin-top:18px"><div><label for="k">Number of groups</label><select id="k"><option value="auto" selected>Find the best</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div><div><label for="log">Very uneven values</label><select id="log"><option value="no" selected>Use as they are</option><option value="yes">Use a log scale</option></select></div></div><div class="btns"><label class="file">Open CSV or Excel<input id="upload" type="file" accept=".csv,.txt,text/csv"></label><button class="btn line" id="reset" type="button">Reset to the sample</button></div><p class="small" style="margin-top:16px">The starting numbers are made up. What you type stays in your browser.</p></form><div><p class="verdict" id="verdict" aria-live="polite"></p><p id="say"></p><svg class="plot" id="chart" style="height:340px" role="img" aria-label="Customers by two measures, colored by group"></svg><div class="fields"><div><label for="ax">Across</label><select id="ax"></select></div><div><label for="ay">Up</label><select id="ay"></select></div></div><ul class="cards two" id="groups"></ul><h3 style="margin-top:30px">Quality for each number of groups</h3><div class="bars" id="bars"></div><h3 style="margin-top:30px">What to consider</h3><ul id="advice" class="plain-list"></ul></div></div><h2 style="margin-top:56px">Average customer in each group</h2><div class="scroll"><table><thead id="thead"></thead><tbody id="table"></tbody></table></div><div class="btns"><button class="btn line" id="copy" type="button">Copy the table</button><button class="btn line" id="download" type="button">Download CSV</button></div><p id="done" role="status" class="small"></p></div></section>
+<section class="band pale"><div class="wrap"><div class="guide"><div><h2>The formula</h2><p>Every measure is first put on the same scale, so that money does not outweigh orders. K-means then places k centers so that customers are as close as possible to their own center:</p><div class="tex block">\min_{C_1,\dots,C_k}\;\sum_{j=1}^{k}\sum_{x\in C_j}\lVert x-\mu_j\rVert^2</div><p>The silhouette compares the average distance a to the own group with the distance b to the nearest other group:</p><div class="tex block">s=\frac{b-a}{\max(a,b)}</div><p>The tool tries 2 to 6 groups, with many starting points, and takes the highest average s.</p></div><div><h2>How to read the result</h2><ul><li>Above 0.5 the groups are clear. Below 0.25 there are probably none.</li><li>Name each group by its strongest measures.</li></ul></div><div><h2>What it assumes</h2><ul><li>Groups are roughly round and of similar spread.</li><li>The measures you choose describe what matters.</li></ul></div><div><h2>Where it can mislead you</h2><ul><li>K-means always returns groups, even in random data. Check the separation.</li><li>One extreme customer can form a group alone. Try the log scale.</li><li>Do not use protected characteristics such as religion or ethnicity to group people.</li></ul></div></div></div></section>
+<section class="band"><div class="wrap"><h2>Try this</h2><ol class="route"><li>Ask for 5 groups. Does the separation improve or fall?</li><li>Remove the discount column. Do the same groups appear?</li></ol></div></section>
+<section class="band pale"><div class="wrap"><h2>Go further</h2><div class="btns"><a class="btn" href="tool-rfm.html">Group by buying behavior</a><a class="btn line" href="tool-clv.html">Value of a customer</a><a class="btn line" href="business-cases.html#customers">See a case</a></div></div></section>

@@ -8,8 +8,8 @@ Business analytics and applied mathematics for any industry. The employer appear
 
 ## Sitemap
 - Home, with a 3D cost surface
-- Solutions, six areas: Business Analytics & Intelligence; Supply Chain & Inventory Optimization (multi-warehouse simulator, twelve tools, and pages for mathematics, methods and cases); Forecasting & Predictive Analytics; Mathematical Modelling & Optimization; Commercial & Strategic Analytics; AI & Process Automation
-- Interactive Lab: 34 tools in six groups, with search, levels and four routes
+- Solutions, six areas: Business Analytics & Intelligence (decision digital twin, growth and pricing models, fifteen tools, diagnostics, mathematics and a page with four cases); Supply Chain & Inventory Optimization (multi-warehouse simulator, twelve tools, and pages for mathematics, methods and cases); Forecasting & Predictive Analytics; Mathematical Modelling & Optimization; Commercial & Strategic Analytics; AI & Process Automation
+- Interactive Lab: 43 tools in seven groups, with search, levels and four routes
 - Projects: 3 demonstration cases, 4 applications, 5 notebooks, 2 research-based
 - Learn: Mathematics Behind Business Decisions (8 topics), Learning Studio (5 paths, 15 exercises), 15 articles
 - About: background, academic research, publications, CV placeholder
